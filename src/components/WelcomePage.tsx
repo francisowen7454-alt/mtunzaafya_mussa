@@ -5,6 +5,7 @@ import { BRAND_LOGO_URL, HERO_IMAGE_URL } from '../data/defaults';
 import { ProductCategory } from '../types/mtunzaafya';
 import { Footer } from './Footer';
 import { LanguageToggle } from './LanguageToggle';
+import { PWAInstallButton } from './PWAInstallButton';
 import { SafeImage } from './SafeImage';
 
 interface WelcomePageProps {
@@ -120,6 +121,7 @@ export function WelcomePage({
           )}
 
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <PWAInstallButton compact />
             <LanguageToggle />
             <motion.button
               type="button"
