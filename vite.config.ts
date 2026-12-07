@@ -47,7 +47,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'mtunzaafya-v4',
+          cacheId: 'mtunzaafya-v5',
           skipWaiting: true,
           clientsClaim: true,
           cleanupOutdatedCaches: true,

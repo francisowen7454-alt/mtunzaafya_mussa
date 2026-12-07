@@ -321,20 +321,6 @@ function CategoryTestimonialsSection({
 
         <label className="flex flex-col gap-1">
           <span className="font-label text-label-sm text-light-on-surface">
-            {isEn ? 'Patient Name & City' : 'Jina la Mteja & Mkoa'}
-          </span>
-          <input
-            type="text"
-            required
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            placeholder={t.authorPlaceholder}
-            className="w-full px-3.5 py-2 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md"
-          />
-        </label>
-
-        <label className="flex flex-col gap-1">
-          <span className="font-label text-label-sm text-light-on-surface">
             {isEn
               ? 'Testimonial Text (Optional if media attached)'
               : 'Maoni / Ujumbe wa Shuhuda (Hiari kama kuna picha/sauti/video)'}
@@ -659,9 +645,11 @@ function SortableTestimonialCard({
 
       <div className="flex items-start justify-between gap-3 select-text">
         <div>
-          <p className="font-label text-label-lg text-light-primary">
-            {item.author}
-          </p>
+          {item.author && (
+            <p className="font-label text-label-lg text-light-primary">
+              {item.author}
+            </p>
+          )}
           {item.text && (
             <p className="font-body text-body-md text-light-on-surface mt-1">
               &ldquo;{item.text}&rdquo;
@@ -689,7 +677,7 @@ function SortableTestimonialCard({
       {item.mediaType === 'image' && item.mediaUrl && (
         <img
           src={item.mediaUrl}
-          alt={item.author}
+          alt={item.author || 'MtunzaAfya testimonial'}
           loading="lazy"
           decoding="async"
           className="w-full max-h-48 object-cover rounded border border-light-outline-variant"
