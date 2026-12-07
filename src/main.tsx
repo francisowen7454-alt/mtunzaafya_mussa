@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-const BUILD_VERSION = 'v6';
+const BUILD_VERSION = 'v7';
 const BUILD_VERSION_KEY = 'mtunzaafya_build_v';
 
 try {
@@ -56,7 +56,7 @@ if ('serviceWorker' in navigator) {
             keys
               .filter(
                 (key) =>
-                  key.includes('workbox') && !key.includes('mtunzaafya-v6')
+                  key.includes('workbox') && !key.includes('mtunzaafya-v7')
               )
               .map((key) => caches.delete(key))
           );
