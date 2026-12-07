@@ -29,9 +29,9 @@ export function resolveHealthyImageUrl(
     'kisukari-1': '/src/assets/images/kisukari_basic_1796621605490.jpg',
     'kisukari-2': '/src/assets/images/kisukari_complete_1796621606581.jpg',
     'kisukari-3': '/src/assets/images/kisukari_special_1796621606932.jpg',
-    'pressure-1': '/src/assets/images/pressure_basic_1796621606852.jpg',
-    'pressure-2': '/src/assets/images/pressure_complete_1796621608270.jpg',
-    'pressure-3': '/src/assets/images/pressure_special_1796621607876.jpg',
+    'pressure-1': '/src/assets/images/pressure_bundle_3_1796640001.jpeg',
+    'pressure-2': '/src/assets/images/pressure_bundle_5_1796640002.jpeg',
+    'pressure-3': '/src/assets/images/pressure_bundle_7_1796640003.jpeg',
   };
   const fallback =
     (productId && byId[productId]) ||
@@ -119,38 +119,38 @@ export const DEFAULT_PRODUCTS: Product[] = [
   },
   {
     id: 'pressure-1',
-    name: 'Package ya Msingi — Pressure',
+    name: 'Pressure — Bidhaa 3',
     category: 'Pressure',
-    duration: 'Siku 30',
-    badge: 'Mwanzo Mwema',
-    price: 60000,
-    image: PRESSURE_FALLBACK_IMAGE,
+    duration: 'Siku 15',
+    badge: 'Dozi ya Siku 15',
+    price: 320000,
+    image: '/src/assets/images/pressure_bundle_3_1796640001.jpeg',
     description:
-      'Mchanganyiko wa rosella na mitishamba laini ya kusaidia kutuliza mishipa ya damu na kupunguza presha.',
+      'Inasaidia kuboresha kinga ya mwili, kuboresha mzunguko wa damu, kusaidia ufanyaji kazi wa figo na kuchuja sumu mwilini, na kuweka kiwango cha pressure sawa.',
     testimonials: [],
   },
   {
     id: 'pressure-2',
-    name: 'Package Kamili — Pressure',
+    name: 'Pressure — Bidhaa 5',
     category: 'Pressure',
-    duration: 'Siku 60',
-    badge: 'Inayopendwa',
-    price: 105000,
-    image: '/src/assets/images/pressure_complete_1796621608270.jpg',
+    duration: 'Siku 30',
+    badge: 'Dozi ya Siku 30',
+    price: 970000,
+    image: '/src/assets/images/pressure_bundle_5_1796640002.jpeg',
     description:
-      'Dozi ya miezi miwili ya kuimarisha mzunguko wa damu, kupunguza uchovu, na kulinda afya ya moyo.',
+      'Inasaidia kuboresha kinga ya mwili, kuboresha mzunguko wa damu, kusaidia ufanyaji kazi wa figo na kuchuja sumu mwilini, na kuweka kiwango cha pressure sawa.',
     testimonials: [],
   },
   {
     id: 'pressure-3',
-    name: 'Package Maalum — Pressure',
+    name: 'Pressure — Bidhaa 7',
     category: 'Pressure',
-    duration: 'Siku 90',
-    badge: 'Okoa 20%',
-    price: 150000,
-    image: '/src/assets/images/pressure_special_1796621607876.jpg',
+    duration: 'Siku 60',
+    badge: 'Dozi ya Siku 60',
+    price: 1100000,
+    image: '/src/assets/images/pressure_bundle_7_1796640003.jpeg',
     description:
-      'Huduma ya kina ya siku 90 yenye virutubisho asilia vitatu na ratiba ya lishe bora ya kupambana na presha.',
+      'Inasaidia kuboresha kinga ya mwili, kuboresha mzunguko wa damu, kusaidia ufanyaji kazi wa figo na kuchuja sumu mwilini, na kuweka kiwango cha pressure sawa.',
     testimonials: [],
   },
 ];
@@ -162,15 +162,15 @@ export const DEFAULT_PAYMENT: PaymentConfig = {
   company: 'M-Pesa (Vodacom)',
   number: '5489210',
   accountName: 'MTUNZAAFYA HEALTH CENTER',
-  whatsapp: '255712345678',
+  whatsapp: '255718939765',
 };
 
 export const DEFAULT_ADMIN_PROFILE: AdminProfile = {
   fullName: 'Msimamizi wa MtunzaAfya',
   role: 'Mkurugenzi & Mtaalamu wa Lishe Asilia',
-  location: 'Kariakoo, Mtaa wa Msimbazi, Dar es Salaam — Tanzania',
-  phone: '+255 712 345 678',
-  email: 'info@mtunzaafya.co.tz',
+  location: 'Dar Es Salaam, Tanzania',
+  phone: '+255 718 939 765',
+  email: 'tzmussa66@gmail.com',
 };
 
 const DEFAULT_PRODUCT_EN: Record<
@@ -199,25 +199,25 @@ const DEFAULT_PRODUCT_EN: Record<
       'Comprehensive 90-day care plan including the MtunzaAfya nutrition guide and close health follow-up.',
   },
   'pressure-1': {
-    name: 'Basic Program — Blood Pressure',
-    duration: '30 Days',
-    badge: 'Starter Plan',
+    name: 'Blood Pressure — 3 Products',
+    duration: '15 Days',
+    badge: '15-Day Plan',
     description:
-      'Hibiscus and gentle botanical blend formulated to relax blood vessels and support healthy blood pressure.',
+      'Supports immune health, healthy circulation, kidney function and toxin filtration, and balanced blood pressure.',
   },
   'pressure-2': {
-    name: 'Complete Program — Blood Pressure',
-    duration: '60 Days',
-    badge: 'Most Popular',
+    name: 'Blood Pressure — 5 Products',
+    duration: '30 Days',
+    badge: '30-Day Plan',
     description:
-      'Two-month wellness supply to support healthy circulation, reduce fatigue, and protect heart wellness.',
+      'Supports immune health, healthy circulation, kidney function and toxin filtration, and balanced blood pressure.',
   },
   'pressure-3': {
-    name: 'Special Program — Blood Pressure',
-    duration: '90 Days',
-    badge: 'Save 20%',
+    name: 'Blood Pressure — 7 Products',
+    duration: '60 Days',
+    badge: '60-Day Plan',
     description:
-      'Intensive 90-day cardiovascular care with three natural formulas and a structured heart-healthy meal plan.',
+      'Supports immune health, healthy circulation, kidney function and toxin filtration, and balanced blood pressure.',
   },
 };
 
