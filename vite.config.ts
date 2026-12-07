@@ -47,7 +47,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'mtunzaafya-v9',
+          cacheId: 'mtunzaafya-v10',
           skipWaiting: true,
           clientsClaim: true,
           cleanupOutdatedCaches: true,
@@ -80,6 +80,21 @@ export default defineConfig(() => {
                 cacheName: 'mtunzaafya-media-cache',
                 expiration: {
                   maxEntries: 100,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/[^/]+\.public\.blob\.vercel-storage\.com\/\.*/i,
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'mtunzaafya-persistent-media-cache',
+                networkTimeoutSeconds: 4,
+                expiration: {
+                  maxEntries: 200,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {

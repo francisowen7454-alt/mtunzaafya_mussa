@@ -50,7 +50,16 @@ export function SafeImage({
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      fetchPriority={eager ? 'high' : 'auto'}
+      onError={(event) => {
+        const image = event.currentTarget;
+        if (!image.dataset.retry && src.startsWith('http')) {
+          image.dataset.retry = '1';
+          image.src = `${src}${src.includes('?') ? '&' : '?'}retry=1`;
+          return;
+        }
+        setFailed(true);
+      }}
       className={className}
     />
   );
