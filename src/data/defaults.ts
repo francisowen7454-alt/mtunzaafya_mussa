@@ -243,6 +243,19 @@ export function getLocalizedProductFields(
       description: product.description,
     };
   }
+
+  const knownSwahiliName =
+    /kisukari|pressure|presha|package|bidhaa|diabetes/i.test(product.name) ||
+    /programu|mwanzo|kamili|maalum/i.test(product.name);
+  const knownSwahiliFields =
+    /siku|mwanzo|kamili|maalum|bidhaa|mwili|damu|presha|kisukari/i.test(
+      `${product.duration} ${product.badge || ''} ${product.description}`
+    );
+
+  if (knownSwahiliName && knownSwahiliFields) {
+    return enCopy;
+  }
+
   return {
     name: product.name === defaultsMatch.name ? enCopy.name : product.name,
     duration:
