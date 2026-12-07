@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-const BUILD_VERSION = 'v7';
+const BUILD_VERSION = 'v8';
 const BUILD_VERSION_KEY = 'mtunzaafya_build_v';
 
 try {
@@ -56,11 +56,19 @@ if ('serviceWorker' in navigator) {
             keys
               .filter(
                 (key) =>
-                  key.includes('workbox') && !key.includes('mtunzaafya-v7')
+                  key.includes('workbox') && !key.includes('mtunzaafya-v8')
               )
               .map((key) => caches.delete(key))
           );
         }
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+          }
+        });
 
         const reg = await navigator.serviceWorker.register('/sw.js', {
           scope: '/',
