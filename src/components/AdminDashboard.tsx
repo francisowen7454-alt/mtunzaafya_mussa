@@ -121,10 +121,10 @@ export function AdminDashboard({ onExitAdmin }: AdminDashboardProps) {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [refreshAdminData]);
 
-  const adShareUrl = useMemo(() => {
-    if (typeof window === 'undefined') return '/?kituo=1';
-    return `${window.location.origin}/?kituo=1`;
-  }, []);
+  const adShareUrl = useMemo(
+    () => 'https://mtunzaafya.lioran.site/?kituo=1',
+    []
+  );
 
   const {
     pendingOrdersCount,

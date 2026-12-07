@@ -96,6 +96,17 @@ export function AdminAdLinkTab({
               : 'Jaribu Link ya Kituo (Mwonekano wa Mteja)'}
           </span>
         </a>
+        <a
+          href={`intent://${adShareUrl.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`}
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+        >
+          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+            open_in_browser
+          </span>
+          <span>
+            {isEn ? 'Open in Chrome (Android)' : 'Fungua Kwenye Chrome (Android)'}
+          </span>
+        </a>
       </div>
 
       <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4 justify-between">
