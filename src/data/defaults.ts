@@ -178,25 +178,25 @@ const DEFAULT_PRODUCT_EN: Record<
   { name: string; duration: string; badge?: string; description: string }
 > = {
   'kisukari-1': {
-    name: 'Basic Program — Diabetes (Kisukari)',
-    duration: '30 Days',
-    badge: 'Starter Plan',
+    name: 'Diabetes — 3 Products',
+    duration: '15 Days',
+    badge: '15-Day Plan',
     description:
-      'Natural herbal blend and botanical drops supporting healthy blood sugar balance for one month.',
+      'Supports immune health, healthy blood circulation, relief from numbness, pancreatic insulin support, and clearing excess sugar from the blood.',
   },
   'kisukari-2': {
-    name: 'Complete Program — Diabetes (Kisukari)',
-    duration: '60 Days',
-    badge: 'Most Popular',
+    name: 'Diabetes — 5 Products',
+    duration: '30 Days',
+    badge: '30-Day Plan',
     description:
-      'Full two-month supply with natural capsules and herbal tea for steady blood sugar support and daily energy.',
+      'Supports immune health, healthy blood circulation, relief from numbness, pancreatic insulin support, and clearing excess sugar from the blood.',
   },
   'kisukari-3': {
-    name: 'Special Program — Diabetes (Kisukari)',
-    duration: '90 Days',
-    badge: 'Save 20%',
+    name: 'Diabetes — 6 Products',
+    duration: '60 Days',
+    badge: '60-Day Plan',
     description:
-      'Comprehensive 90-day care plan including the MtunzaAfya nutrition guide and close health follow-up.',
+      'Supports immune health, healthy blood circulation, relief from numbness, pancreatic insulin support, and clearing excess sugar from the blood.',
   },
   'pressure-1': {
     name: 'Blood Pressure — 3 Products',
