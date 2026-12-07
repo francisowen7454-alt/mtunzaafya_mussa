@@ -1,0 +1,111 @@
+{
+  "products": [
+    {
+      "id": "kisukari-1",
+      "name": "Package ya Msingi — Kisukari",
+      "category": "Kisukari",
+      "duration": "Siku 30",
+      "badge": "Mwanzo Mwema",
+      "price": 65000,
+      "image": "/src/assets/images/kisukari_basic_1796621605490.jpg",
+      "description": "Mchanganyiko wa majani asilia na matone ya kusaidia kusawazisha kiwango cha sukari mwilini kwa mwezi mmoja.",
+      "testimonials": []
+    },
+    {
+      "id": "kisukari-2",
+      "name": "Package Kamili — Kisukari",
+      "category": "Kisukari",
+      "duration": "Siku 60",
+      "badge": "Inayopendwa",
+      "price": 115000,
+      "image": "/src/assets/images/kisukari_complete_1796621606581.jpg",
+      "description": "Dozi kamili ya miezi miwili yenye vidonge vya asili na chai ya mitishamba kwa matokeo thabiti na nguvu ya mwili.",
+      "testimonials": []
+    },
+    {
+      "id": "kisukari-3",
+      "name": "Package Maalum — Kisukari",
+      "category": "Kisukari",
+      "duration": "Siku 90",
+      "badge": "Okoa 20%",
+      "price": 160000,
+      "image": "/src/assets/images/kisukari_special_1796621606932.jpg",
+      "description": "Programu kamili ya siku 90 pamoja na mwongozo wa lishe ya MtunzaAfya na ufuatiliaji wa karibu wa afya.",
+      "testimonials": []
+    },
+    {
+      "id": "pressure-1",
+      "name": "Package ya Msingi — Pressure",
+      "category": "Pressure",
+      "duration": "Siku 30",
+      "badge": "Mwanzo Mwema",
+      "price": 60000,
+      "image": "/src/assets/images/pressure_basic_1796621606852.jpg",
+      "description": "Mchanganyiko wa rosella na mitishamba laini ya kusaidia kutuliza mishipa ya damu na kupunguza presha.",
+      "testimonials": []
+    },
+    {
+      "id": "pressure-2",
+      "name": "Package Kamili — Pressure",
+      "category": "Pressure",
+      "duration": "Siku 60",
+      "badge": "Inayopendwa",
+      "price": 105000,
+      "image": "/src/assets/images/pressure_complete_1796621608270.jpg",
+      "description": "Dozi ya miezi miwili ya kuimarisha mzunguko wa damu, kupunguza uchovu, na kulinda afya ya moyo.",
+      "testimonials": []
+    },
+    {
+      "id": "pressure-3",
+      "name": "Package Maalum — Pressure",
+      "category": "Pressure",
+      "duration": "Siku 90",
+      "badge": "Okoa 20%",
+      "price": 150000,
+      "image": "/src/assets/images/pressure_special_1796621607876.jpg",
+      "description": "Huduma ya kina ya siku 90 yenye virutubisho asilia vitatu na ratiba ya lishe bora ya kupambana na presha.",
+      "testimonials": []
+    }
+  ],
+  "categoryTestimonials": {
+    "Kisukari": [],
+    "Pressure": []
+  },
+  "orders": [],
+  "paymentConfig": {
+    "type": "Lipa Namba",
+    "company": "M-Pesa (Vodacom)",
+    "number": "5489210",
+    "accountName": "MTUNZAAFYA HEALTH CENTER",
+    "whatsapp": "255712345678"
+  },
+  "adminProfile": {
+    "fullName": "Msimamizi wa MtunzaAfya",
+    "role": "Mkurugenzi & Mtaalamu wa Lishe Asilia",
+    "location": "Kariakoo, Mtaa wa Msimbazi, Dar es Salaam — Tanzania",
+    "phone": "+255 712 345 678",
+    "email": "info@mtunzaafya.co.tz"
+  },
+  "centerContent": {
+    "centerName": "MTUNZAAFYA",
+    "sloganSw": "Kituo cha Afya Mtandaoni • Afya Bora, Maisha Bora",
+    "sloganEn": "Online Health Center • Better Health, Better Life",
+    "welcomeTitleSw": "Karibu Kwenye Kituo cha Afya Mtandaoni — MtunzaAfya",
+    "welcomeTitleEn": "Welcome to MtunzaAfya Online Health Center",
+    "welcomeSubtitleSw": "Kituo chetu cha afya mtandaoni kinakupa uangalizi wa kitaalamu, ushauri wa lishe, na programu asilia za kudhibiti Kisukari na Shinikizo la Damu (Pressure) popote ulipo.",
+    "welcomeSubtitleEn": "Our online health center provides guided wellness care, nutrition counseling, and natural programs to help manage Diabetes (Kisukari) and Blood Pressure safely from home.",
+    "kisukariTitleSw": "Kitengo cha Kisukari (Diabetes Care)",
+    "kisukariTitleEn": "Diabetes Care Unit (Kisukari)",
+    "kisukariDescSw": "Programu mahususi za kusawazisha kiwango cha sukari mwilini, kupunguza ganzi na uchovu, na kurejesha nguvu za mwili kwa njia salama ya asili.",
+    "kisukariDescEn": "Targeted botanical care programs designed to balance blood sugar levels, ease fatigue, and support healthy daily energy naturally.",
+    "pressureTitleSw": "Kitengo cha Presha (Blood Pressure Care)",
+    "pressureTitleEn": "Blood Pressure Unit (Presha)",
+    "pressureDescSw": "Uangalizi wa shinikizo la damu kupitia virutubisho asilia vya kutuliza mishipa ya damu, kuboresha mzunguko wa damu na kulinda afya ya moyo.",
+    "pressureDescEn": "Gentle natural formulations and care routines supporting calm blood vessels, healthy circulation, and cardiovascular balance.",
+    "heroTitleSw": "Chagua Programu ya Tiba na Uangalizi wa Afya Yako",
+    "heroTitleEn": "Choose Your Online Health Care Program",
+    "heroDescSw": "Pata huduma ya tiba asilia iliyoandaliwa na wataalamu wetu wa kituo cha afya mtandaoni kwa ajili ya kudhibiti sukari na shinikizo la damu. Chagua huduma inayokufaa na uanze matibabu leo.",
+    "heroDescEn": "Receive professionally prepared natural wellness programs from our online health center to support healthy blood sugar and blood pressure. Select your care plan and begin today."
+  },
+  "healthReadings": []
+}

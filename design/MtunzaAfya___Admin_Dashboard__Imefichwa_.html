@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="sw"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MtunzaAfya — Admin Dashboard (Imefichwa)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e544e06b603156f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-leaf': '#48B818',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#005116',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E6B23',
+        'light-on-primary-container': '#92E991',
+        'light-secondary': '#226D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#87FA59',
+        'light-on-secondary-container': '#247200',
+        'light-tertiary': '#7E2143',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9C395A',
+        'light-on-tertiary-container': '#FFC6D3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF7',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF7',
+        'light-surface-dim': '#D7DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F1',
+        'light-surface-container': '#EBEFEC',
+        'light-surface-container-high': '#E6E9E6',
+        'light-surface-container-highest': '#E0E3E0',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DBE6D5',
+        'light-on-surface-variant': '#40493D',
+        'light-outline': '#707A6C',
+        'light-outline-variant': '#BFCABA',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EE',
+        'light-inverse-primary': '#83DA83',
+        'dark-primary': '#83DA83',
+        'dark-on-primary': '#00390D',
+        'dark-primary-container': '#0E6B23',
+        'dark-on-primary-container': '#92E991',
+        'dark-secondary': '#6EDF41',
+        'dark-on-secondary': '#0E3900',
+        'dark-secondary-container': '#3BAC02',
+        'dark-on-secondary-container': '#0D3600',
+        'dark-tertiary': '#FFB1C4',
+        'dark-on-tertiary': '#62082E',
+        'dark-tertiary-container': '#9C395A',
+        'dark-on-tertiary-container': '#FFC6D3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E0',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A38',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323634',
+        'dark-on-surface': '#E0E3E0',
+        'dark-surface-variant': '#40493D',
+        'dark-on-surface-variant': '#BFCABA',
+        'dark-outline': '#899485',
+        'dark-outline-variant': '#40493D',
+        'dark-inverse-surface': '#E0E3E0',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#126D25',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Shopify-style Left Sidebar -->
+    <aside class="w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-screen flex flex-col justify-between p-5">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 pb-4 border-b border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAET2JlzC14S42UEcNdymEtr-57qR_ZEI72stMJMsN09w3xuTaoSqS3mSXcQl-8hVJ8ZXj16TURSxCnSN6CeJoynBNF3t4ndxjiyNsQqir-IHrh7Vj7SHawVQhEZIhfjH0W-f7nj3OAfbazr72Mib8QuNiXrAetzaZPNaYkresExwwE5ljAkBzeu_4_FDNeSpO7ouGf29u_kk0RV74St0C-TctswfmUSNO_NsyTKWFNzc2vW6_MDKkFhM4" alt="MtunzaAfya" class="w-10 h-10 rounded-md object-cover border border-light-outline-variant" data-stitch-original-src="a88b17176daa9fa5===../../uploads/whatsapp-image-2026-12-04-at-2-10-33-pm-c17b2c.jpg">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">MTUNZAAFYA</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Admin (Imefichwa)</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-1.5" aria-label="Menyu ya Admin">
+          <button type="button" data-tab="products" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Bidhaa &amp; Packages</span>
+          </button>
+          <button type="button" data-tab="orders" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Oda &amp; Uthibitisho</span>
+          </button>
+          <button type="button" data-tab="payment" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Mipangilio ya Malipo</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-2">
+        <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Lango Lililofichwa</p>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Inafunguliwa kwa kubofya jina la MTUNZAAFYA sokoni.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 p-8 flex flex-col gap-8">
+      <!-- Header -->
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Usimamizi wa Duka — MtunzaAfya</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Simamia packages, hariri picha na muda wa matumizi, thibitisha malipo ya wateja, na weka namba za malipo.</p>
+        </div>
+        <button id="openAddModalBtn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Ongeza Bidhaa / Package</span>
+        </button>
+      </header>
+
+      <!-- Metrics Row -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Mauzo ya Mwezi</span>
+            <span class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">+18%</span>
+          </div>
+          <p class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">TZS 4,850,000</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Oda Zinazosubiri</span>
+            <span class="font-label text-label-sm bg-light-surface-variant text-light-primary px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Uthibitisho</span>
+          </div>
+          <p id="pendingOrdersCount" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">1</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Packages Sokoni</span>
+            <span class="font-label text-label-sm bg-light-surface-variant text-light-secondary px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Zinauzwa</span>
+          </div>
+          <p id="totalPackagesCount" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">6</p>
+        </article>
+      </section>
+
+      <!-- Products Section -->
+      <section id="productsTabPanel" class="flex flex-col gap-4">
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Picha &amp; Jina la Package</span></th>
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ugonjwa</span></th>
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Muda</span></th>
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Bei (TZS)</span></th>
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Shuhuda</span></th>
+                <th scope="col" class="px-4 py-3 text-right"><span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hatua</span></th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsBody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders & Approval Section -->
+      <section id="ordersTabPanel" class="hidden flex flex-col gap-4">
+        <div class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant">Tiketi &amp; Mteja</span></th>
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant">Eneo &amp; Usafiri</span></th>
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant">Kiasi</span></th>
+                <th scope="col" class="px-4 py-3"><span class="font-label text-label-sm text-light-on-surface-variant">Hali</span></th>
+                <th scope="col" class="px-4 py-3 text-right"><span class="font-label text-label-sm text-light-on-surface-variant">Uthibitisho</span></th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Payment Settings Section -->
+      <section id="paymentTabPanel" class="hidden max-w-2xl bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-5">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Mipangilio ya Malipo (Tanzania &amp; WhatsApp)</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Taarifa hizi zitaonekana moja kwa moja kwa mteja katika hatua ya malipo baada ya kuhakiki tiketi yake.</p>
+        </div>
+        <form id="paymentSettingsForm" class="flex flex-col gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-light-on-surface">Aina ya Namba</span>
+              <select id="cfgPayType" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md">
+                <option value="Lipa Namba">Lipa Namba (Merchant)</option>
+                <option value="Namba ya Kawaida">Namba ya Kawaida (Simu)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-light-on-surface">Kampuni / Mtandao</span>
+              <select id="cfgPayCompany" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md">
+                <option value="M-Pesa (Vodacom)">M-Pesa (Vodacom)</option>
+                <option value="Mixx by Yas (Tigo Pesa)">Mixx by Yas (Tigo Pesa)</option>
+                <option value="Airtel Money">Airtel Money</option>
+                <option value="Halopesa">Halopesa</option>
+                <option value="CRDB / NMB Bank">CRDB / NMB Bank</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-light-on-surface">Namba ya Malipo</span>
+              <input id="cfgPayNumber" type="text" required value="5489210" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-light-on-surface">Jina Litakalotokea Kwa Mteja</span>
+              <input id="cfgPayName" type="text" required value="MTUNZAAFYA WELLNESS LTD" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-light-on-surface">Namba ya WhatsApp ya Admin (Pokea Oda)</span>
+            <input id="cfgWhatsapp" type="text" required value="255712345678" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-mono text-mono-md">
+          </label>
+          <div class="flex items-center gap-3">
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Hifadhi Mipangilio ya Malipo
+            </button>
+            <span id="paySavedMsg" class="hidden font-label text-label-sm text-light-secondary">Imehifadhiwa!</span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h2 id="modalTitle" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ongeza Bidhaa / Package Mpya</h2>
+        <button id="closeModalBtn" type="button" aria-label="Funga" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="productForm" class="flex flex-col gap-4">
+        <input id="editProdId" type="hidden">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Jina la Bidhaa / Package</span>
+          <input id="prodName" type="text" required placeholder="Mfano: Package ya Msingi — Kisukari" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Kategoria ya Ugonjwa</span>
+            <select id="prodCategory" class="w-full px-3 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md">
+              <option value="Kisukari">Kisukari</option>
+              <option value="Pressure">Pressure</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Bei (TZS)</span>
+            <input id="prodPrice" type="number" required placeholder="65000" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-mono text-mono-md">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Muda wa Matumizi</span>
+          <input id="prodDuration" type="text" required value="Siku 30" class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md">
+        </label>
+        <div class="flex items-center gap-4">
+          <img id="prodPreviewImg" src="https://lh3.googleusercontent.com/aida/ALJJyrDA_SmhNLmJk4MB3KKf-oRhuE6seNWfp3yhHV0Q65nRP3ssjpeB1UCUud8OQCxLprbZnalQQiysDXkDdbNs2IN_PoKIN7awSEBshJCQ3EL9RpL5q9IWZwsWNnrsZAg_5pUR5DizHmydwEoc0ayCo_aqXptetnFCz_WeRdRmVZcjzTE-sfY-Td43VXXwG0Ermt1dJIgohiRLfUA60RNyejZaj4HsSTa4QDylUCyRYYHxwzX6hyhgw8aPIA" alt="Picha ya bidhaa" class="w-16 h-16 rounded-md object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="e27a0817bdeea864===../../images/kisukari_msingi.jpg">
+          <label class="flex flex-col gap-1 flex-1">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Hariri / Pakia Picha ya Package</span>
+            <input id="prodImageInput" type="file" accept="image/*" class="w-full text-body-md text-light-on-surface-variant">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Maelezo ya Bidhaa</span>
+          <textarea id="prodDesc" rows="2" required placeholder="Andika maelezo mafupi ya package..." class="w-full px-3.5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md"></textarea>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-light-on-surface">Ongeza Shuhuda ya Mteja (Hiari)</span>
+          <input id="prodTestiText" type="text" placeholder="Mfano: Ndani ya wiki 3 sukari ilitulia — Juma, Dodoma" class="w-full px-3.5 py-2 rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-md">
+        </label>
+        <button type="submit" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Hifadhi Bidhaa</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="e27a0817bdeea864===../../images/kisukari_msingi.jpg|||73ce77ae946cf936===../../images/kisukari_kamili.jpg|||0d61f7f4af885090===../../images/kisukari_maalum.jpg|||7d9bce14aa7fa2ba===../../images/pressure_msingi.jpg|||794deda01ee17d64===../../images/pressure_kamili.jpg|||beccd9d152e5d808===../../images/pressure_maalum.jpg|||e27a0817bdeea864===../../images/kisukari_msingi.jpg|||e27a0817bdeea864===../../images/kisukari_msingi.jpg|||7d9bce14aa7fa2ba===../../images/pressure_msingi.jpg">
+    const DEFAULT_PRODUCTS = [
+      { id: 'kisukari-1', name: 'Package ya Msingi — Kisukari', category: 'Kisukari', duration: 'Siku 30', price: 65000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDA_SmhNLmJk4MB3KKf-oRhuE6seNWfp3yhHV0Q65nRP3ssjpeB1UCUud8OQCxLprbZnalQQiysDXkDdbNs2IN_PoKIN7awSEBshJCQ3EL9RpL5q9IWZwsWNnrsZAg_5pUR5DizHmydwEoc0ayCo_aqXptetnFCz_WeRdRmVZcjzTE-sfY-Td43VXXwG0Ermt1dJIgohiRLfUA60RNyejZaj4HsSTa4QDylUCyRYYHxwzX6hyhgw8aPIA', description: 'Mchanganyiko wa majani asilia na matone ya kusaidia kusawazisha kiwango cha sukari mwilini.', testimonials: [{ author: 'Mwalimu Bakari, Morogoro', text: 'Sukari yangu ilianza kutulia kutoka 14 hadi 7.8.' }] },
+      { id: 'kisukari-2', name: 'Package Kamili — Kisukari', category: 'Kisukari', duration: 'Siku 60', price: 115000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBLNP2sFaTvyCs8cG1tUG8xP5KJwB17dgLFeJoppp1BSR-zj8CoMsszx1-pwjnEIveyGkqn3scmDROfUvCxNTRGHSxfp-9z1n2nQDI44tRoUm4xzkApPOwXOgr2XhGg_VmgnpPEnLizQO3KHrNzYSFiwTU3jVSBJwJqdSnOpq_kQkQc97Q8s_8LWaLRj4WWZgyzh-dbjBck6ITtqOJYzbdLp8LylHePijgFn-TKgVfnkZIpC7aZsUtJww', description: 'Dozi kamili ya miezi miwili yenye vidonge vya asili na chai ya mitishamba.', testimonials: [{ author: 'Hassan M., Arusha', text: 'Sasa miguu haiwaki tena moto usiku.' }] },
+      { id: 'kisukari-3', name: 'Package Maalum — Kisukari', category: 'Kisukari', duration: 'Siku 90', price: 160000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrACure-ql6XuLRQoZYCX1YphXUct6Qjn_cNX5kY6Exbit9_Sqlz5Pd14qqgVLYi_tNyJ-HAdNyrylE_ZS7N6o0SS6Zr3G1WSHwkS9UYh6wsYTTiJhnsRYrna4KA8QJw6lakjNFEyL6T3N-ZYd6onXqqkkWjNMTiuZvTG1viQAZRhcUVruJPmCCLuxYs6Wvj28oHJDsWN7g67-hS3ImUj7m2JDfjVlu6_9m3qKNKYv35W3P4LgSl4la13g', description: 'Programu kamili ya siku 90 pamoja na mwongozo wa lishe ya MtunzaAfya.', testimonials: [{ author: 'Mzee John, Dar es Salaam', text: 'Mwongozo wa lishe na package vimenirudishia nguvu.' }] },
+      { id: 'pressure-1', name: 'Package ya Msingi — Pressure', category: 'Pressure', duration: 'Siku 30', price: 60000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCUDIL9h6XRwyPhgtJNGa-ooWBUIYBdvP6Wn4G4HhQL0y5x0UNLvnMf-n1nYrQVgHJetpFk612Vhr32u1HlACs1m5KV4HOjjoClCb_8sbE-P7-ktd-TbZAOUq8zS84U2t4IRT_KX7Qhtml1A413CzuItXR2gF-0hUxIQrnntCXxQxt4M3LJqWydYc99Grk4E_i-d2ueEEef5Ccztt2j1jwgYFZxXl-_pgRJOpefmCJHugoIeyG5XU0-TQ', description: 'Mchanganyiko wa rosella na mitishamba laini ya kusaidia kutuliza mishipa ya damu.', testimonials: [{ author: 'Amina S., Dar es Salaam', text: 'Kichwa kimetulia na napata usingizi mzuri.' }] },
+      { id: 'pressure-2', name: 'Package Kamili — Pressure', category: 'Pressure', duration: 'Siku 60', price: 105000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrD7Dha_ByEiHkK40MY92fFGaTr5ngfNdf6fa3bdwZYqer30aGybYWFyAyeWUQdrJBLL0BBxfz37oLecsG_VWKJ6_RhjZOx1ocbQSkMj0PebsPZYOPldluC0hjJwHYkN27DECeggSiTZdab5KI2RwVwRVxwnxSXsRmDyYECJSPT09m8mE9f5zIR0s16kFc0AXqHXTX91OE9rZop3Nf08SAN0HfQErtUXWtNXt4vxNH9iUVCaUiLBPumB', description: 'Dozi ya miezi miwili ya kuimarisha mzunguko wa damu na kulinda afya ya moyo.', testimonials: [{ author: 'Mama Zawadi, Kilimanjaro', text: 'Presha imeshuka hadi 125/80.' }] },
+      { id: 'pressure-3', name: 'Package Maalum — Pressure', category: 'Pressure', duration: 'Siku 90', price: 150000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAdgYM_eHw52nzFxkmq8axxgpToxhw4hWTYPMVHSEw0ZveBnRMrlSmzKBsxd75k5zKwEMBSZQEEnXp7SUG0G6-L278a-EDIrDUjc7r3YE2hAuK5WSJHBmXWQ_doy06klT2iYWIygTotWzAQCn7gegif8M85KOk5YNG7daa-Pwds0y_JHEHMtta112mJayL33xkgLb4hdkQBee1KuNMnjqgAZS0LSGrOhAIebAJahN5AjDUbs6ZFI8vL_A', description: 'Huduma ya kina ya siku 90 yenye virutubisho asilia vitatu na ratiba ya lishe.', testimonials: [{ author: 'Beatrice M., Nairobi', text: 'Mzigo ulinifikia Nairobi kupitia DHL Express.' }] }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        ticket: 'MTA-2026-4829',
+        name: 'Juma Hassan',
+        phone: '0714 882 110',
+        location: 'Tanzania, Mkoa wa Mwanza, Wilaya ya Nyamagana',
+        transport: 'Basi — Zuberi Express',
+        items: '1x Package Kamili — Kisukari',
+        total: 115000,
+        status: 'Inasubiri Uthibitisho'
+      },
+      {
+        ticket: 'MTA-2026-4812',
+        name: 'Neema Paulo',
+        phone: '0755 319 440',
+        location: 'Tanzania, Mkoa wa Arusha, Wilaya ya Arusha Mjini',
+        transport: 'Basi — Dar Express',
+        items: '1x Package Maalum — Pressure',
+        total: 150000,
+        status: 'Imeidhinishwa'
+      }
+    ];
+
+    const DEFAULT_PAYMENT = {
+      type: 'Lipa Namba',
+      company: 'M-Pesa (Vodacom)',
+      number: '5489210',
+      accountName: 'MTUNZAAFYA WELLNESS LTD',
+      whatsapp: '255712345678'
+    };
+
+    function loadProducts() {
+      try { const raw = localStorage.getItem('mtunzaafya_products'); if (raw) return JSON.parse(raw); } catch (e) {}
+      return DEFAULT_PRODUCTS;
+    }
+    function saveProducts(list) {
+      try { localStorage.setItem('mtunzaafya_products', JSON.stringify(list)); } catch (e) {}
+    }
+    function loadOrders() {
+      try { const raw = localStorage.getItem('mtunzaafya_orders'); if (raw) return JSON.parse(raw); } catch (e) {}
+      return DEFAULT_ORDERS;
+    }
+    function saveOrders(list) {
+      try { localStorage.setItem('mtunzaafya_orders', JSON.stringify(list)); } catch (e) {}
+    }
+    function loadPayment() {
+      try { const raw = localStorage.getItem('mtunzaafya_payment_config'); if (raw) return JSON.parse(raw); } catch (e) {}
+      return DEFAULT_PAYMENT;
+    }
+    function savePayment(cfg) {
+      try { localStorage.setItem('mtunzaafya_payment_config', JSON.stringify(cfg)); } catch (e) {}
+    }
+
+    let products = loadProducts();
+    let orders = loadOrders();
+    let paymentCfg = loadPayment();
+    let uploadedImg = '';
+
+    function formatTZS(n) { return 'TZS ' + Number(n).toLocaleString('en-US'); }
+
+    function renderTable() {
+      document.getElementById('totalPackagesCount').textContent = products.length;
+      document.getElementById('adminProductsBody').innerHTML = products.map(p => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-4 py-3.5">
+            <div class="flex items-center gap-3">
+              <img src="${p.image}" alt="${p.name}" class="w-11 h-11 rounded object-cover border border-light-outline-variant">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${p.name}</span>
+            </div>
+          </td>
+          <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">${p.category}</span></td>
+          <td class="px-4 py-3.5"><span class="font-body text-body-md text-light-on-surface-variant">${p.duration}</span></td>
+          <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface tabular-nums">${formatTZS(p.price)}</span></td>
+          <td class="px-4 py-3.5"><span class="font-label text-label-sm text-light-primary">${(p.testimonials || []).length} Shuhuda</span></td>
+          <td class="px-4 py-3.5 text-right">
+            <div class="inline-flex items-center gap-2">
+              <button type="button" onclick="editProd('${p.id}')" class="px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm">Hariri</button>
+              <button type="button" onclick="delProd('${p.id}')" class="px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Futa</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOrders() {
+      const pending = orders.filter(o => o.status !== 'Imeidhinishwa').length;
+      document.getElementById('pendingOrdersCount').textContent = pending;
+      document.getElementById('adminOrdersBody').innerHTML = orders.map(o => {
+        const isApproved = o.status === 'Imeidhinishwa';
+        return `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-4 py-3.5">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-md text-light-primary">${o.ticket}</span>
+                <span class="font-body text-body-md text-light-on-surface">${o.name} • ${o.phone}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3.5">
+              <div class="flex flex-col">
+                <span class="font-body text-body-md text-light-on-surface">${o.transport}</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant">${o.location}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface tabular-nums">${formatTZS(o.total)}</span></td>
+            <td class="px-4 py-3.5">
+              <span class="px-2.5 py-0.5 rounded-full ${isApproved ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-variant text-light-primary'} font-label text-label-sm">
+                ${isApproved ? 'Imeidhinishwa' : 'Inasubiri Uthibitisho'}
+              </span>
+            </td>
+            <td class="px-4 py-3.5 text-right">
+              ${isApproved
+                ? '<span class="font-label text-label-sm text-light-secondary">Tayari imethibitishwa</span>'
+                : `<button type="button" onclick="approveOrder('${o.ticket}')" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Thibitisha Malipo (Approve)</button>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function approveOrder(ticket) {
+      const idx = orders.findIndex(o => o.ticket === ticket);
+      if (idx === -1) return;
+      orders[idx].status = 'Imeidhinishwa';
+      saveOrders(orders);
+      renderOrders();
+      const o = orders[idx];
+      const msg = encodeURIComponent(`Habari ${o.name}, malipo ya oda yako #${o.ticket} (${o.items}) yamethibitishwa (Approved)! Mzigo wako unaandaliwa kwa usafiri wa ${o.transport}.`);
+      const phoneClean = o.phone.replace(/[^0-9]/g, '').replace(/^0/, '255');
+      window.open('https://wa.me/' + phoneClean + '?text=' + msg, '_blank');
+    }
+
+    function delProd(id) {
+      products = products.filter(p => p.id !== id);
+      saveProducts(products);
+      renderTable();
+    }
+
+    function editProd(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modalTitle').textContent = 'Hariri Package & Picha';
+      document.getElementById('editProdId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodDuration').value = p.duration;
+      document.getElementById('prodDesc').value = p.description;
+      document.getElementById('prodPreviewImg').src = p.image;
+      document.getElementById('prodTestiText').value = '';
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-nav-btn').forEach(b => {
+          b.className = 'admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left';
+        });
+        btn.className = 'admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-lg text-left';
+        const tab = btn.dataset.tab;
+        document.getElementById('productsTabPanel').classList.toggle('hidden', tab !== 'products');
+        document.getElementById('ordersTabPanel').classList.toggle('hidden', tab !== 'orders');
+        document.getElementById('paymentTabPanel').classList.toggle('hidden', tab !== 'payment');
+      });
+    });
+
+    document.getElementById('openAddModalBtn').addEventListener('click', () => {
+      document.getElementById('modalTitle').textContent = 'Ongeza Bidhaa / Package Mpya';
+      document.getElementById('editProdId').value = '';
+      document.getElementById('productForm').reset();
+      document.getElementById('prodPreviewImg').src = 'https://lh3.googleusercontent.com/aida/ALJJyrDA_SmhNLmJk4MB3KKf-oRhuE6seNWfp3yhHV0Q65nRP3ssjpeB1UCUud8OQCxLprbZnalQQiysDXkDdbNs2IN_PoKIN7awSEBshJCQ3EL9RpL5q9IWZwsWNnrsZAg_5pUR5DizHmydwEoc0ayCo_aqXptetnFCz_WeRdRmVZcjzTE-sfY-Td43VXXwG0Ermt1dJIgohiRLfUA60RNyejZaj4HsSTa4QDylUCyRYYHxwzX6hyhgw8aPIA';
+      document.getElementById('productModal').classList.remove('hidden');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('productModal').classList.add('hidden');
+    });
+
+    document.getElementById('prodImageInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        uploadedImg = ev.target.result;
+        document.getElementById('prodPreviewImg').src = uploadedImg;
+      };
+      r.readAsDataURL(f);
+    });
+
+    document.getElementById('productForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editProdId').value;
+      const cat = document.getElementById('prodCategory').value;
+      const fallback = cat === 'Kisukari' ? 'https://lh3.googleusercontent.com/aida/ALJJyrDA_SmhNLmJk4MB3KKf-oRhuE6seNWfp3yhHV0Q65nRP3ssjpeB1UCUud8OQCxLprbZnalQQiysDXkDdbNs2IN_PoKIN7awSEBshJCQ3EL9RpL5q9IWZwsWNnrsZAg_5pUR5DizHmydwEoc0ayCo_aqXptetnFCz_WeRdRmVZcjzTE-sfY-Td43VXXwG0Ermt1dJIgohiRLfUA60RNyejZaj4HsSTa4QDylUCyRYYHxwzX6hyhgw8aPIA' : 'https://lh3.googleusercontent.com/aida/ALJJyrCUDIL9h6XRwyPhgtJNGa-ooWBUIYBdvP6Wn4G4HhQL0y5x0UNLvnMf-n1nYrQVgHJetpFk612Vhr32u1HlACs1m5KV4HOjjoClCb_8sbE-P7-ktd-TbZAOUq8zS84U2t4IRT_KX7Qhtml1A413CzuItXR2gF-0hUxIQrnntCXxQxt4M3LJqWydYc99Grk4E_i-d2ueEEef5Ccztt2j1jwgYFZxXl-_pgRJOpefmCJHugoIeyG5XU0-TQ';
+      const testiInput = document.getElementById('prodTestiText').value.trim();
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === editId);
+        if (idx > -1) {
+          const existingTestis = products[idx].testimonials || [];
+          if (testiInput) existingTestis.unshift({ author: 'Mteja wa MtunzaAfya', text: testiInput });
+          products[idx] = {
+            ...products[idx],
+            name: document.getElementById('prodName').value,
+            category: cat,
+            price: Number(document.getElementById('prodPrice').value),
+            duration: document.getElementById('prodDuration').value,
+            description: document.getElementById('prodDesc').value,
+            image: uploadedImg || products[idx].image,
+            testimonials: existingTestis
+          };
+        }
+      } else {
+        products.unshift({
+          id: 'pkg-' + Date.now(),
+          name: document.getElementById('prodName').value,
+          category: cat,
+          price: Number(document.getElementById('prodPrice').value),
+          duration: document.getElementById('prodDuration').value,
+          description: document.getElementById('prodDesc').value,
+          image: uploadedImg || fallback,
+          testimonials: testiInput ? [{ author: 'Mteja wa MtunzaAfya', text: testiInput }] : []
+        });
+      }
+      saveProducts(products);
+      uploadedImg = '';
+      document.getElementById('productModal').classList.add('hidden');
+      renderTable();
+    });
+
+    // Payment Settings Form
+    document.getElementById('cfgPayType').value = paymentCfg.type;
+    document.getElementById('cfgPayCompany').value = paymentCfg.company;
+    document.getElementById('cfgPayNumber').value = paymentCfg.number;
+    document.getElementById('cfgPayName').value = paymentCfg.accountName;
+    document.getElementById('cfgWhatsapp').value = paymentCfg.whatsapp;
+
+    document.getElementById('paymentSettingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      paymentCfg = {
+        type: document.getElementById('cfgPayType').value,
+        company: document.getElementById('cfgPayCompany').value,
+        number: document.getElementById('cfgPayNumber').value,
+        accountName: document.getElementById('cfgPayName').value,
+        whatsapp: document.getElementById('cfgWhatsapp').value
+      };
+      savePayment(paymentCfg);
+      document.getElementById('paySavedMsg').classList.remove('hidden');
+      setTimeout(() => document.getElementById('paySavedMsg').classList.add('hidden'), 2500);
+    });
+
+    renderTable();
+    renderOrders();
+  </script>
+
+
+</body></html>

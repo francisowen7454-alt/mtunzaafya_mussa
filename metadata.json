@@ -1,0 +1,6 @@
+{
+  "name": "MtunzaAfya",
+  "description": "MtunzaAfya — Kituo cha Afya Mtandaoni cha Tiba Asilia na Lishe kwa Kisukari na Pressure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

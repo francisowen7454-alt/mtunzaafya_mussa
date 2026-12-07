@@ -1,0 +1,583 @@
+<!DOCTYPE html><html lang="sw"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MtunzaAfya — Duka la Simu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e544e06b603156f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-leaf': '#48B818',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#005116',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E6B23',
+        'light-on-primary-container': '#92E991',
+        'light-secondary': '#226D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#87FA59',
+        'light-on-secondary-container': '#247200',
+        'light-tertiary': '#7E2143',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9C395A',
+        'light-on-tertiary-container': '#FFC6D3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF7',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF7',
+        'light-surface-dim': '#D7DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F1',
+        'light-surface-container': '#EBEFEC',
+        'light-surface-container-high': '#E6E9E6',
+        'light-surface-container-highest': '#E0E3E0',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DBE6D5',
+        'light-on-surface-variant': '#40493D',
+        'light-outline': '#707A6C',
+        'light-outline-variant': '#BFCABA',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EE',
+        'light-inverse-primary': '#83DA83',
+        'dark-primary': '#83DA83',
+        'dark-on-primary': '#00390D',
+        'dark-primary-container': '#0E6B23',
+        'dark-on-primary-container': '#92E991',
+        'dark-secondary': '#6EDF41',
+        'dark-on-secondary': '#0E3900',
+        'dark-secondary-container': '#3BAC02',
+        'dark-on-secondary-container': '#0D3600',
+        'dark-tertiary': '#FFB1C4',
+        'dark-on-tertiary': '#62082E',
+        'dark-tertiary-container': '#9C395A',
+        'dark-on-tertiary-container': '#FFC6D3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E0',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A38',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323634',
+        'dark-on-surface': '#E0E3E0',
+        'dark-surface-variant': '#40493D',
+        'dark-on-surface-variant': '#BFCABA',
+        'dark-outline': '#899485',
+        'dark-outline-variant': '#40493D',
+        'dark-inverse-surface': '#E0E3E0',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#126D25',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Strip -->
+    <div class="bg-light-primary text-light-on-primary py-1.5 px-4 text-center">
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">Usafirishaji wa haraka Tanzania nzima</p>
+    </div>
+
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
+      <div id="mobileAdminTrigger" role="button" tabindex="0" class="flex items-center gap-2.5 text-left cursor-pointer">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAET2JlzC14S42UEcNdymEtr-57qR_ZEI72stMJMsN09w3xuTaoSqS3mSXcQl-8hVJ8ZXj16TURSxCnSN6CeJoynBNF3t4ndxjiyNsQqir-IHrh7Vj7SHawVQhEZIhfjH0W-f7nj3OAfbazr72Mib8QuNiXrAetzaZPNaYkresExwwE5ljAkBzeu_4_FDNeSpO7ouGf29u_kk0RV74St0C-TctswfmUSNO_NsyTKWFNzc2vW6_MDKkFhM4" alt="MtunzaAfya" class="w-9 h-9 rounded object-cover border border-light-outline-variant" data-stitch-original-src="a88b17176daa9fa5===../../uploads/whatsapp-image-2026-12-04-at-2-10-33-pm-c17b2c.jpg">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">MTUNZAAFYA</span>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Afya Bora, Maisha Bora</p>
+        </div>
+      </div>
+
+      <button id="mobileCartBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">shopping_bag</span>
+        <span id="mobileCartCount" class="font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">0</span>
+      </button>
+    </header>
+
+    <!-- Mobile Hero -->
+    <section class="bg-light-surface-container-low border-b border-light-outline-variant px-4 py-6 flex flex-col gap-4">
+      <span class="inline-flex items-center gap-1 self-start px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm">
+        Tiba Asilia • Kisukari &amp; Pressure
+      </span>
+      <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+        Chagua Package ya Afya Yako
+      </h1>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Package tatu za asili kwa Kisukari na tatu kwa Pressure. Bofya Nunua Sasa kuagiza haraka.
+      </p>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvAd61dqT7xwV-HHMBfoCBRjb4zQ3cvMhhh5aKH9X11FBjOIQapk02RqcrpLqDM-ZLV_Q35WkqpwIQykwUZf8yj5TbbK5xy7QjmJl6VQk8xQSsovYcvquBkRdfJfwr0qqf6v85h6FqP2mh8nOyEQ1Z6qeh8RaBg_EJN8DlrB0HEmnCwP92PmM9EoCe4f7CRPYD-4mN750QGxlKKLj01Uell5sWIWz0WKe2XDQ6pIdLctMruz7rZYQ1okiofNf_zXtK" alt="Bidhaa za MtunzaAfya" class="w-full h-44 object-cover rounded-lg border border-light-outline-variant" data-stitch-original-src="bae08c59fa810da5===../../images/hero_botanical_wellness.jpg">
+    </section>
+
+    <!-- Mobile Category Filter Tabs -->
+    <div class="px-4 pt-5 pb-2 flex items-center gap-2 overflow-x-auto">
+      <button type="button" data-filter="all" class="m-filter-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">Zote (6)</button>
+      <button type="button" data-filter="Kisukari" class="m-filter-btn px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">Kisukari (3)</button>
+      <button type="button" data-filter="Pressure" class="m-filter-btn px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">Pressure (3)</button>
+    </div>
+
+    <!-- Mobile Product List -->
+    <main id="mobileCatalog" class="px-4 py-4 flex flex-col gap-5 flex-1"></main>
+
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-6 text-center">
+      <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+        MTUNZAAFYA • M-Pesa, Tigo Pesa, Airtel Money &amp; WhatsApp
+      </p>
+    </footer>
+  </div>
+
+  <!-- Mobile Multi-Step Checkout Sheet -->
+  <div id="mobileCartModal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-end">
+    <div class="w-full bg-light-surface-container-lowest rounded-t-xl p-5 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kikapu &amp; Malipo</h2>
+          <p id="mStepLabel" class="font-label text-label-sm text-light-primary">Hatua 1 kati ya 3 • Usafiri</p>
+        </div>
+        <button id="closeMobileCartBtn" type="button" aria-label="Funga" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="mobileCartItems" class="flex flex-col gap-2"></div>
+      <div class="flex items-center justify-between py-2 px-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <span class="font-title text-title-md text-light-on-surface">Jumla</span>
+        <span id="mobileCartTotal" class="font-mono text-title-lg text-light-primary tabular-nums">TZS 0</span>
+      </div>
+
+      <!-- Step 1: Location & Transport -->
+      <form id="mStep1Form" class="flex flex-col gap-3">
+        <input id="mName" type="text" required placeholder="Jina Kamili" class="w-full px-3.5 py-2 rounded border border-light-outline font-body text-body-md">
+        <input id="mPhone" type="tel" required placeholder="Namba ya Simu (WhatsApp)" class="w-full px-3.5 py-2 rounded border border-light-outline font-body text-body-md">
+        <select id="mCountry" class="w-full px-3.5 py-2 rounded border border-light-outline font-body text-body-md">
+          <option value="Tanzania">Tanzania</option>
+          <option value="Kenya">Kenya</option>
+          <option value="Uganda">Uganda</option>
+          <option value="Rwanda">Rwanda</option>
+          <option value="Nchi Nyingine">Nchi Nyingine (Worldwide)</option>
+        </select>
+
+        <div id="mTzFields" class="flex flex-col gap-2.5">
+          <select id="mRegion" class="w-full px-3.5 py-2 rounded border border-light-outline font-body text-body-md">
+            <option value="Dar es Salaam">Dar es Salaam</option>
+            <option value="Arusha">Arusha</option>
+            <option value="Dodoma">Dodoma</option>
+            <option value="Geita">Geita</option>
+            <option value="Iringa">Iringa</option>
+            <option value="Kagera">Kagera</option>
+            <option value="Katavi">Katavi</option>
+            <option value="Kigoma">Kigoma</option>
+            <option value="Kilimanjaro">Kilimanjaro</option>
+            <option value="Lindi">Lindi</option>
+            <option value="Manyara">Manyara</option>
+            <option value="Mara">Mara</option>
+            <option value="Mbeya">Mbeya</option>
+            <option value="Morogoro">Morogoro</option>
+            <option value="Mtwara">Mtwara</option>
+            <option value="Mwanza">Mwanza</option>
+            <option value="Njombe">Njombe</option>
+            <option value="Pwani">Pwani</option>
+            <option value="Rukwa">Rukwa</option>
+            <option value="Ruvuma">Ruvuma</option>
+            <option value="Shinyanga">Shinyanga</option>
+            <option value="Simiyu">Simiyu</option>
+            <option value="Singida">Singida</option>
+            <option value="Songwe">Songwe</option>
+            <option value="Tabora">Tabora</option>
+            <option value="Tanga">Tanga</option>
+            <option value="Mjini Magharibi">Zanzibar — Mjini Magharibi</option>
+            <option value="Kaskazini Unguja">Zanzibar — Kaskazini Unguja</option>
+            <option value="Kusini Unguja">Zanzibar — Kusini Unguja</option>
+            <option value="Kaskazini Pemba">Pemba — Kaskazini</option>
+            <option value="Kusini Pemba">Pemba — Kusini</option>
+          </select>
+          <select id="mDistrict" class="w-full px-3.5 py-2 rounded border border-light-outline font-body text-body-md"></select>
+          <select id="mTzTransport" class="w-full px-3.5 py-2 rounded border border-light-outline font-body text-body-md">
+            <option value="Bodaboda / Bajaji Delivery">Bodaboda / Bajaji Delivery</option>
+            <option value="Gari la Ofisi (Dar es Salaam)">Gari la Ofisi (Dar es Salaam)</option>
+            <option value="Basi — Shabiby Line">Basi — Shabiby Line</option>
+            <option value="Basi — Dar Express">Basi — Dar Express</option>
+            <option value="Basi — Kilimanjaro Express">Basi — Kilimanjaro Express</option>
+            <option value="Basi — Tahmeed Coach">Basi — Tahmeed Coach</option>
+            <option value="Basi — Abood Bus">Basi — Abood Bus</option>
+            <option value="Basi — New Force">Basi — New Force</option>
+            <option value="Basi — Esther Luxury Coach">Basi — Esther Luxury Coach</option>
+            <option value="Basi — BM Coach">Basi — BM Coach</option>
+            <option value="Basi — Kimbinyiko International">Basi — Kimbinyiko International</option>
+            <option value="Basi — ABC Upper Class">Basi — ABC Upper Class</option>
+            <option value="Basi — Ally&#39;s Star">Basi — Ally&#39;s Star</option>
+            <option value="Basi — Zuberi Express">Basi — Zuberi Express</option>
+            <option value="Basi — Katarama Express">Basi — Katarama Express</option>
+            <option value="Basi — Saratoga Express">Basi — Saratoga Express</option>
+            <option value="Basi — Mtei Express">Basi — Mtei Express</option>
+            <option value="Basi — Tilisho Safari">Basi — Tilisho Safari</option>
+            <option value="Basi — Sauli Luxury">Basi — Sauli Luxury</option>
+            <option value="Basi — Super Feo">Basi — Super Feo</option>
+            <option value="Basi — Selous Express">Basi — Selous Express</option>
+            <option value="Basi — Maning Nice">Basi — Maning Nice</option>
+            <option value="Basi — Golden Deer">Basi — Golden Deer</option>
+            <option value="Basi — Majinjah Express">Basi — Majinjah Express</option>
+            <option value="Basi — Happy Nation">Basi — Happy Nation</option>
+            <option value="Basi — Kidia One">Basi — Kidia One</option>
+            <option value="Basi — Mash Poa">Basi — Mash Poa</option>
+            <option value="Basi — Classic Coach">Basi — Classic Coach</option>
+            <option value="Basi — Princess Muro">Basi — Princess Muro</option>
+            <option value="Basi — Frester">Basi — Frester</option>
+            <option value="Basi — Osaka">Basi — Osaka</option>
+            <option value="Basi — Hood Bus">Basi — Hood Bus</option>
+            <option value="Basi — Mohamed Trans">Basi — Mohamed Trans</option>
+            <option value="Basi — Ratco Express">Basi — Ratco Express</option>
+            <option value="Basi — Tashriff">Basi — Tashriff</option>
+            <option value="Basi — Simba Mtoto">Basi — Simba Mtoto</option>
+            <option value="Basi — Ngorika">Basi — Ngorika</option>
+            <option value="Basi — Machame Safari">Basi — Machame Safari</option>
+            <option value="Basi — Marangu Coach">Basi — Marangu Coach</option>
+            <option value="Basi — Lim Safari">Basi — Lim Safari</option>
+            <option value="Basi — Arusha Express">Basi — Arusha Express</option>
+            <option value="Basi — Ndenjela">Basi — Ndenjela</option>
+            <option value="Basi — Kyela Express">Basi — Kyela Express</option>
+            <option value="Basi — Rungwe Express">Basi — Rungwe Express</option>
+            <option value="Basi — Kandahar">Basi — Kandahar</option>
+            <option value="Basi — Bunda Express">Basi — Bunda Express</option>
+            <option value="Basi — J4 Express">Basi — J4 Express</option>
+            <option value="Basi — Zakaria">Basi — Zakaria</option>
+            <option value="Basi — Baraka Classic">Basi — Baraka Classic</option>
+            <option value="Basi — Luwinzo">Basi — Luwinzo</option>
+            <option value="EMS Tanzania Posta">EMS Tanzania Posta</option>
+            <option value="G4S Courier Tanzania">G4S Courier Tanzania</option>
+            <option value="DHL Tanzania">DHL Tanzania</option>
+            <option value="FedEx Tanzania">FedEx Tanzania</option>
+          </select>
+        </div>
+
+        <div id="mIntlFields" class="hidden flex flex-col gap-2.5">
+          <input id="mIntlCity" type="text" placeholder="Mji / Anwani Kamili" class="w-full px-3.5 py-2 rounded border border-light-outline font-body text-body-md">
+          <select id="mIntlTransport" class="w-full px-3.5 py-2 rounded border border-light-outline font-body text-body-md">
+            <option value="DHL Express Worldwide">DHL Express Worldwide</option>
+            <option value="FedEx International">FedEx International</option>
+            <option value="Aramex Global">Aramex Global</option>
+            <option value="UPS Worldwide">UPS Worldwide</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Tengeneza Tiketi &amp; Hakiki</button>
+      </form>
+
+      <!-- Step 2: Ticket & Review -->
+      <div id="mStep2Review" class="hidden flex flex-col gap-3">
+        <div class="p-3.5 rounded-lg bg-light-surface-variant border border-light-outline-variant">
+          <p class="font-label text-label-sm text-light-on-surface-variant">Namba ya Tiketi</p>
+          <p id="mTicketDisplay" class="font-mono text-title-lg text-light-primary tabular-nums">MTA-2026-0001</p>
+        </div>
+        <div id="mReviewSummary" class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface-variant flex flex-col gap-1"></div>
+        <button id="mConfirmToPayBtn" type="button" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Ziko Sahihi • Endelea Malipo</button>
+      </div>
+
+      <!-- Step 3: Payment & Screenshot -->
+      <form id="mStep3PayForm" class="hidden flex flex-col gap-3">
+        <div class="p-3.5 rounded-lg bg-light-surface-variant border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-primary" id="mPayType">Lipa Namba • M-Pesa</span>
+          <p class="font-mono text-title-lg text-light-primary tabular-nums" id="mPayNumber">5489210</p>
+          <p class="font-body text-body-md text-light-on-surface">Jina: <strong id="mPayName">MTUNZAAFYA WELLNESS LTD</strong></p>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Pakia Screenshot ya Muamala</span>
+          <input id="mScreenshotInput" type="file" accept="image/*" required class="w-full text-body-md">
+        </label>
+        <button type="submit" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Tuma Oda &amp; Screenshot (WhatsApp)</button>
+      </form>
+
+      <!-- Step 4: Pending Approval -->
+      <div id="mStep4Success" class="hidden p-4 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex flex-col gap-1.5">
+        <p class="font-headline text-title-md">Oda Inasubiri Uthibitisho (Pending)</p>
+        <p id="mSuccessMsg" class="font-body text-body-md"></p>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="e27a0817bdeea864===../../images/kisukari_msingi.jpg|||73ce77ae946cf936===../../images/kisukari_kamili.jpg|||0d61f7f4af885090===../../images/kisukari_maalum.jpg|||7d9bce14aa7fa2ba===../../images/pressure_msingi.jpg|||794deda01ee17d64===../../images/pressure_kamili.jpg|||beccd9d152e5d808===../../images/pressure_maalum.jpg">
+    const DEFAULT_PRODUCTS = [
+      { id: 'kisukari-1', name: 'Package ya Msingi — Kisukari', category: 'Kisukari', duration: 'Siku 30', price: 65000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDA_SmhNLmJk4MB3KKf-oRhuE6seNWfp3yhHV0Q65nRP3ssjpeB1UCUud8OQCxLprbZnalQQiysDXkDdbNs2IN_PoKIN7awSEBshJCQ3EL9RpL5q9IWZwsWNnrsZAg_5pUR5DizHmydwEoc0ayCo_aqXptetnFCz_WeRdRmVZcjzTE-sfY-Td43VXXwG0Ermt1dJIgohiRLfUA60RNyejZaj4HsSTa4QDylUCyRYYHxwzX6hyhgw8aPIA', description: 'Mchanganyiko wa majani asilia na matone ya kusawazisha sukari mwilini.', testimonials: [{ author: 'Mwalimu Bakari, Morogoro', text: 'Sukari yangu ilianza kutulia kutoka 14 hadi 7.8.' }] },
+      { id: 'kisukari-2', name: 'Package Kamili — Kisukari', category: 'Kisukari', duration: 'Siku 60', price: 115000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBLNP2sFaTvyCs8cG1tUG8xP5KJwB17dgLFeJoppp1BSR-zj8CoMsszx1-pwjnEIveyGkqn3scmDROfUvCxNTRGHSxfp-9z1n2nQDI44tRoUm4xzkApPOwXOgr2XhGg_VmgnpPEnLizQO3KHrNzYSFiwTU3jVSBJwJqdSnOpq_kQkQc97Q8s_8LWaLRj4WWZgyzh-dbjBck6ITtqOJYzbdLp8LylHePijgFn-TKgVfnkZIpC7aZsUtJww', description: 'Dozi kamili ya miezi miwili yenye vidonge vya asili na chai ya mitishamba.', testimonials: [{ author: 'Hassan M., Arusha', text: 'Sasa miguu haiwaki tena moto usiku.' }] },
+      { id: 'kisukari-3', name: 'Package Maalum — Kisukari', category: 'Kisukari', duration: 'Siku 90', price: 160000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrACure-ql6XuLRQoZYCX1YphXUct6Qjn_cNX5kY6Exbit9_Sqlz5Pd14qqgVLYi_tNyJ-HAdNyrylE_ZS7N6o0SS6Zr3G1WSHwkS9UYh6wsYTTiJhnsRYrna4KA8QJw6lakjNFEyL6T3N-ZYd6onXqqkkWjNMTiuZvTG1viQAZRhcUVruJPmCCLuxYs6Wvj28oHJDsWN7g67-hS3ImUj7m2JDfjVlu6_9m3qKNKYv35W3P4LgSl4la13g', description: 'Programu kamili ya siku 90 pamoja na mwongozo wa lishe ya MtunzaAfya.', testimonials: [{ author: 'Mzee John, Dar', text: 'Mwongozo wa lishe vimenisaidia kurudisha nguvu.' }] },
+      { id: 'pressure-1', name: 'Package ya Msingi — Pressure', category: 'Pressure', duration: 'Siku 30', price: 60000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCUDIL9h6XRwyPhgtJNGa-ooWBUIYBdvP6Wn4G4HhQL0y5x0UNLvnMf-n1nYrQVgHJetpFk612Vhr32u1HlACs1m5KV4HOjjoClCb_8sbE-P7-ktd-TbZAOUq8zS84U2t4IRT_KX7Qhtml1A413CzuItXR2gF-0hUxIQrnntCXxQxt4M3LJqWydYc99Grk4E_i-d2ueEEef5Ccztt2j1jwgYFZxXl-_pgRJOpefmCJHugoIeyG5XU0-TQ', description: 'Mchanganyiko wa rosella na mitishamba laini ya kutuliza mishipa ya damu.', testimonials: [{ author: 'Amina S., Dar', text: 'Kichwa kimetulia na napata usingizi mzuri.' }] },
+      { id: 'pressure-2', name: 'Package Kamili — Pressure', category: 'Pressure', duration: 'Siku 60', price: 105000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrD7Dha_ByEiHkK40MY92fFGaTr5ngfNdf6fa3bdwZYqer30aGybYWFyAyeWUQdrJBLL0BBxfz37oLecsG_VWKJ6_RhjZOx1ocbQSkMj0PebsPZYOPldluC0hjJwHYkN27DECeggSiTZdab5KI2RwVwRVxwnxSXsRmDyYECJSPT09m8mE9f5zIR0s16kFc0AXqHXTX91OE9rZop3Nf08SAN0HfQErtUXWtNXt4vxNH9iUVCaUiLBPumB', description: 'Dozi ya miezi miwili ya kuimarisha mzunguko wa damu na afya ya moyo.', testimonials: [{ author: 'Mama Zawadi, Moshi', text: 'Presha imeshuka hadi 125/80.' }] },
+      { id: 'pressure-3', name: 'Package Maalum — Pressure', category: 'Pressure', duration: 'Siku 90', price: 150000, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAdgYM_eHw52nzFxkmq8axxgpToxhw4hWTYPMVHSEw0ZveBnRMrlSmzKBsxd75k5zKwEMBSZQEEnXp7SUG0G6-L278a-EDIrDUjc7r3YE2hAuK5WSJHBmXWQ_doy06klT2iYWIygTotWzAQCn7gegif8M85KOk5YNG7daa-Pwds0y_JHEHMtta112mJayL33xkgLb4hdkQBee1KuNMnjqgAZS0LSGrOhAIebAJahN5AjDUbs6ZFI8vL_A', description: 'Huduma ya kina ya siku 90 yenye virutubisho asilia vitatu.', testimonials: [{ author: 'Beatrice M., Nairobi', text: 'Mzigo ulinifikia Nairobi kupitia DHL.' }] }
+    ];
+
+    function loadProducts() {
+      try { const raw = localStorage.getItem('mtunzaafya_products'); if (raw) return JSON.parse(raw); } catch (e) {}
+      return DEFAULT_PRODUCTS;
+    }
+    function loadPayConfig() {
+      try { const raw = localStorage.getItem('mtunzaafya_payment_config'); if (raw) return JSON.parse(raw); } catch (e) {}
+      return { type: 'Lipa Namba', company: 'M-Pesa (Vodacom)', number: '5489210', accountName: 'MTUNZAAFYA WELLNESS LTD', whatsapp: '255712345678' };
+    }
+
+    let PRODUCTS = loadProducts();
+    let filter = 'all';
+    let cart = [];
+    let mDraft = null;
+
+    function fmt(n) { return 'TZS ' + Number(n).toLocaleString('en-US'); }
+
+    function renderMobile() {
+      const list = PRODUCTS.filter(p => filter === 'all' || p.category === filter);
+      document.getElementById('mobileCatalog').innerHTML = list.map(p => {
+        const testi = (p.testimonials || [])[0];
+        return `
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-light-surface-container-low">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm border border-light-outline-variant">${p.duration}</span>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">${p.name}</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">${p.description}</p>
+            </div>
+            ${testi ? `
+              <div class="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-label text-label-sm text-light-primary">Shuhuda ya Mteja</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">"${testi.text}" — ${testi.author}</p>
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <span class="font-mono text-title-lg text-light-primary tabular-nums">${fmt(p.price)}</span>
+              <span class="font-label text-label-sm text-light-secondary">Inapatikana</span>
+            </div>
+            <button type="button" onclick="buyMobile('${p.id}')" class="w-full py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Nunua Sasa</button>
+          </div>
+        </article>
+      `}).join('');
+    }
+
+    function setMStep(step) {
+      document.getElementById('mStep1Form').classList.toggle('hidden', step !== 1);
+      document.getElementById('mStep2Review').classList.toggle('hidden', step !== 2);
+      document.getElementById('mStep3PayForm').classList.toggle('hidden', step !== 3);
+      document.getElementById('mStep4Success').classList.toggle('hidden', step !== 4);
+      const map = { 1: 'Hatua 1 kati ya 3 • Usafiri', 2: 'Hatua 2 kati ya 3 • Tiketi & Uhakiki', 3: 'Hatua 3 kati ya 3 • Malipo', 4: 'Inasubiri Uthibitisho' };
+      document.getElementById('mStepLabel').textContent = map[step];
+    }
+
+    function buyMobile(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const ex = cart.find(c => c.id === id);
+      if (ex) ex.qty += 1; else cart.push({ ...p, qty: 1 });
+      updateMobileCart();
+      setMStep(1);
+      document.getElementById('mobileCartModal').classList.remove('hidden');
+    }
+
+    function updateMobileCart() {
+      document.getElementById('mobileCartCount').textContent = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('mobileCartTotal').textContent = fmt(cart.reduce((s, c) => s + c.price * c.qty, 0));
+      document.getElementById('mobileCartItems').innerHTML = cart.map(c => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface">${c.qty}x ${c.name}</span>
+          <span class="font-mono text-label-sm text-light-primary tabular-nums">${fmt(c.price * c.qty)}</span>
+        </div>
+      `).join('');
+    }
+
+    const TZ_REGIONS_DISTRICTS = {
+      'Arusha': ['Arusha Jiji', 'Arusha Vijijini', 'Karatu', 'Longido', 'Meru', 'Monduli', 'Ngorongoro'],
+      'Dar es Salaam': ['Ilala', 'Kinondoni', 'Temeke', 'Ubungo', 'Kigamboni'],
+      'Dodoma': ['Dodoma Jiji', 'Bahi', 'Chamwino', 'Chemba', 'Kondoa', 'Kondoa Mji', 'Kongwa', 'Mpwapwa'],
+      'Geita': ['Bukombe', 'Chato', 'Geita', 'Geita Mji', 'Mbogwe', "Nyang'hwale"],
+      'Iringa': ['Iringa Manispaa', 'Iringa Vijijini', 'Kilolo', 'Mafinga Mji', 'Mufindi'],
+      'Kagera': ['Biharamulo', 'Bukoba Manispaa', 'Bukoba Vijijini', 'Karagwe', 'Kyerwa', 'Missenyi', 'Muleba', 'Ngara'],
+      'Katavi': ['Mlele', 'Mpanda Mji', 'Mpimbwe', 'Nsimbo', 'Tanganyika'],
+      'Kigoma': ['Buhigwe', 'Kakonko', 'Kasulu', 'Kasulu Mji', 'Kibondo', 'Kigoma-Ujiji Manispaa', 'Kigoma Vijijini', 'Uvinza'],
+      'Kilimanjaro': ['Hai', 'Moshi Manispaa', 'Moshi Vijijini', 'Mwanga', 'Rombo', 'Same', 'Siha'],
+      'Lindi': ['Kilwa', 'Lindi Manispaa', 'Mtama', 'Liwale', 'Nachingwea', 'Ruangwa'],
+      'Manyara': ['Babati Mji', 'Babati Vijijini', 'Hanang', 'Kiteto', 'Mbulu', 'Mbulu Mji', 'Simanjiro'],
+      'Mara': ['Bunda', 'Bunda Mji', 'Butiama', 'Musoma Manispaa', 'Musoma Vijijini', 'Rorya', 'Serengeti', 'Tarime', 'Tarime Mji'],
+      'Mbeya': ['Busokelo', 'Chunya', 'Kyela', 'Mbarali', 'Mbeya Jiji', 'Mbeya Vijijini', 'Rungwe'],
+      'Morogoro': ['Gairo', 'Ifakara Mji', 'Kilosa', 'Malinyi', 'Mlimba', 'Morogoro Manispaa', 'Morogoro Vijijini', 'Mvomero', 'Ulanga'],
+      'Mtwara': ['Masasi', 'Masasi Mji', 'Mtwara-Mikindani Manispaa', 'Mtwara Vijijini', 'Nanyamba Mji', 'Nanyumbu', 'Newala', 'Newala Mji', 'Tandahimba'],
+      'Mwanza': ['Buchosa', 'Ilemela', 'Kwimba', 'Magu', 'Misungwi', 'Nyamagana', 'Sengerema', 'Ukerewe'],
+      'Njombe': ['Ludewa', 'Makambako Mji', 'Makete', 'Njombe Mji', 'Njombe Vijijini', "Wanging'ombe"],
+      'Pwani': ['Bagamoyo', 'Chalinze', 'Kibaha Mji', 'Kibaha Vijijini', 'Kibiti', 'Kisarawe', 'Mafia', 'Mkuranga', 'Rufiji'],
+      'Rukwa': ['Kalambo', 'Nkasi', 'Sumbawanga Manispaa', 'Sumbawanga Vijijini'],
+      'Ruvuma': ['Madaba', 'Mbinga', 'Mbinga Mji', 'Namtumbo', 'Nyasa', 'Songea Manispaa', 'Songea Vijijini', 'Tunduru'],
+      'Shinyanga': ['Kahama Manispaa', 'Kishapu', 'Msalala', 'Shinyanga Manispaa', 'Shinyanga Vijijini', 'Ushetu'],
+      'Simiyu': ['Bariadi', 'Bariadi Mji', 'Busega', 'Itilima', 'Maswa', 'Meatu'],
+      'Singida': ['Ikungi', 'Iramba', 'Itigi', 'Manyoni', 'Mkalama', 'Singida Manispaa', 'Singida Vijijini'],
+      'Songwe': ['Ileje', 'Mbozi', 'Momba', 'Songwe', 'Tunduma Mji'],
+      'Tabora': ['Igunga', 'Kaliua', 'Nzega', 'Nzega Mji', 'Sikonge', 'Tabora Manispaa', 'Urambo', 'Uyui'],
+      'Tanga': ['Bumbuli', 'Handeni', 'Handeni Mji', 'Kilindi', 'Korogwe', 'Korogwe Mji', 'Lushoto', 'Mkinga', 'Muheza', 'Pangani', 'Tanga Jiji'],
+      'Mjini Magharibi': ['Magharibi A', 'Magharibi B', 'Mjini'],
+      'Kaskazini Unguja': ['Kaskazini A', 'Kaskazini B'],
+      'Kusini Unguja': ['Kati', 'Kusini'],
+      'Kaskazini Pemba': ['Micheweni', 'Wete'],
+      'Kusini Pemba': ['Chake Chake', 'Mkoani']
+    };
+
+    function populateMobileDistricts() {
+      const regionSel = document.getElementById('mRegion');
+      const districtSel = document.getElementById('mDistrict');
+      if (!regionSel || !districtSel) return;
+      const districts = TZ_REGIONS_DISTRICTS[regionSel.value] || ['Mjini'];
+      districtSel.innerHTML = districts.map(d => `<option value="${d}">${d}</option>`).join('');
+    }
+    document.getElementById('mRegion').addEventListener('change', populateMobileDistricts);
+    populateMobileDistricts();
+
+    document.getElementById('mCountry').addEventListener('change', (e) => {
+      const isTZ = e.target.value === 'Tanzania';
+      document.getElementById('mTzFields').classList.toggle('hidden', !isTZ);
+      document.getElementById('mIntlFields').classList.toggle('hidden', isTZ);
+    });
+
+    document.getElementById('mStep1Form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (cart.length === 0) return;
+      const country = document.getElementById('mCountry').value;
+      const isTZ = country === 'Tanzania';
+      const loc = isTZ
+        ? `${country}, ${document.getElementById('mRegion').value}, ${document.getElementById('mDistrict').value || 'Mjini'}`
+        : `${country}, ${document.getElementById('mIntlCity').value || 'Mji'}`;
+      const trans = isTZ ? document.getElementById('mTzTransport').value : document.getElementById('mIntlTransport').value;
+      const ticket = 'MTA-2026-' + Math.floor(1000 + Math.random() * 9000);
+      mDraft = {
+        ticket,
+        name: document.getElementById('mName').value,
+        phone: document.getElementById('mPhone').value,
+        location: loc,
+        transport: trans,
+        items: cart.map(c => `${c.qty}x ${c.name}`).join(', '),
+        total: cart.reduce((s, c) => s + c.price * c.qty, 0),
+        status: 'Inasubiri Uthibitisho'
+      };
+      document.getElementById('mTicketDisplay').textContent = ticket;
+      document.getElementById('mReviewSummary').innerHTML = `
+        <p><strong>Mteja:</strong> ${mDraft.name} (${mDraft.phone})</p>
+        <p><strong>Eneo:</strong> ${mDraft.location}</p>
+        <p><strong>Usafiri:</strong> ${mDraft.transport}</p>
+      `;
+      setMStep(2);
+    });
+
+    document.getElementById('mConfirmToPayBtn').addEventListener('click', () => {
+      const cfg = loadPayConfig();
+      document.getElementById('mPayType').textContent = `${cfg.type} • ${cfg.company}`;
+      document.getElementById('mPayNumber').textContent = cfg.number;
+      document.getElementById('mPayName').textContent = cfg.accountName;
+      setMStep(3);
+    });
+
+    document.getElementById('mStep3PayForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!mDraft) return;
+      try {
+        const list = JSON.parse(localStorage.getItem('mtunzaafya_orders') || '[]');
+        list.unshift(mDraft);
+        localStorage.setItem('mtunzaafya_orders', JSON.stringify(list));
+      } catch (err) {}
+      const cfg = loadPayConfig();
+      const wa = encodeURIComponent(`ODA MPYA\nTiketi: ${mDraft.ticket}\nMteja: ${mDraft.name}\nUsafiri: ${mDraft.transport} (${mDraft.location})\nJumla: ${fmt(mDraft.total)}`);
+      window.open('https://wa.me/' + cfg.whatsapp + '?text=' + wa, '_blank');
+      document.getElementById('mSuccessMsg').textContent = `Tiketi: ${mDraft.ticket}. Oda yako inasubiri uthibitisho wa Admin.`;
+      setMStep(4);
+      cart = [];
+      updateMobileCart();
+    });
+
+    document.querySelectorAll('.m-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filter = btn.dataset.filter;
+        document.querySelectorAll('.m-filter-btn').forEach(b => {
+          b.className = 'm-filter-btn px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0';
+        });
+        btn.className = 'm-filter-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0';
+        renderMobile();
+      });
+    });
+
+    document.getElementById('mobileCartBtn').addEventListener('click', () => { setMStep(1); document.getElementById('mobileCartModal').classList.remove('hidden'); });
+    document.getElementById('closeMobileCartBtn').addEventListener('click', () => document.getElementById('mobileCartModal').classList.add('hidden'));
+
+    renderMobile();
+  </script>
+
+
+</body></html>
