@@ -82,9 +82,16 @@ function MtunzaAfyaShell() {
   const { addToCart } = useStore();
   const isPublicStoreOnly = useMemo(() => detectPublicStoreLock(), []);
 
-  const [view, setView] = useState<'welcome' | 'storefront' | 'admin'>(
-    'welcome'
-  );
+  const [view, setView] = useState<'welcome' | 'storefront' | 'admin'>(() => {
+    if (isPublicStoreOnly) return 'welcome';
+    try {
+      const saved = sessionStorage.getItem('mtunzaafya_active_view');
+      if (saved === 'storefront' || saved === 'admin') return saved;
+    } catch {
+      // Ignore storage access errors
+    }
+    return 'welcome';
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
   const [trackerOpen, setTrackerOpen] = useState(false);
@@ -102,10 +109,20 @@ function MtunzaAfyaShell() {
     if (isPublicStoreOnly) return;
     prefetchAdmin();
     setView('admin');
+    try {
+      sessionStorage.setItem('mtunzaafya_active_view', 'admin');
+    } catch {
+      // Ignore storage access errors
+    }
   };
 
   const handleEnterCenter = (focusCategory?: ProductCategory) => {
     setView('storefront');
+    try {
+      sessionStorage.setItem('mtunzaafya_active_view', 'storefront');
+    } catch {
+      // Ignore storage access errors
+    }
     if (focusCategory) {
       window.setTimeout(() => {
         const el = document.getElementById(
@@ -131,7 +148,16 @@ function MtunzaAfyaShell() {
   if (!isPublicStoreOnly && view === 'admin') {
     return (
       <Suspense fallback={<ViewFallback />}>
-        <AdminDashboard onExitAdmin={() => setView('storefront')} />
+        <AdminDashboard
+          onExitAdmin={() => {
+            setView('storefront');
+            try {
+              sessionStorage.setItem('mtunzaafya_active_view', 'storefront');
+            } catch {
+              // Ignore storage access errors
+            }
+          }}
+        />
         <OfflineIndicator />
       </Suspense>
     );
