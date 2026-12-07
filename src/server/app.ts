@@ -1,5 +1,7 @@
 import compression from 'compression';
 import crypto from 'crypto';
+import { createClient, type Client } from '@libsql/client';
+import { put as putBlob } from '@vercel/blob';
 import express from 'express';
 import type { Express, NextFunction, Request, Response } from 'express';
 import fs from 'fs';
@@ -61,6 +63,67 @@ if (IS_VERCEL && !fs.existsSync(STORE_FILE) && fs.existsSync(SEED_STORE_FILE)) {
 }
 
 let cachedStore: StoreState | null = null;
+let tursoClient: Client | null = null;
+
+function getTursoClient(): Client | null {
+  const url = process.env.TURSO_DATABASE_URL;
+  const authToken = process.env.TURSO_AUTH_TOKEN;
+  if (!url || !authToken) return null;
+  if (!tursoClient) {
+    tursoClient = createClient({ url, authToken });
+  }
+  return tursoClient;
+}
+
+async function readStorePersistent(): Promise<StoreState> {
+  const client = getTursoClient();
+  if (client) {
+    try {
+      await client.execute(`CREATE TABLE IF NOT EXISTS mtunzaafya_store (
+        id TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`);
+      const result = await client.execute({
+        sql: 'SELECT value FROM mtunzaafya_store WHERE id = ?',
+        args: ['shared-store'],
+      });
+      if (result.rows.length > 0) {
+        const parsed = JSON.parse(String(result.rows[0].value)) as StoreState;
+        cachedStore = parsed;
+        return parsed;
+      }
+      const seed = readStore();
+      await writeStorePersistent(seed);
+      return seed;
+    } catch (err) {
+      console.error('Turso read failed, using local seed:', err);
+    }
+  }
+  return readStore();
+}
+
+async function writeStorePersistent(state: StoreState): Promise<void> {
+  cachedStore = state;
+  writeStore(state);
+  const client = getTursoClient();
+  if (!client) return;
+  try {
+    await client.execute(`CREATE TABLE IF NOT EXISTS mtunzaafya_store (
+      id TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`);
+    await client.execute({
+      sql: `INSERT INTO mtunzaafya_store (id, value, updated_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at`,
+      args: ['shared-store', JSON.stringify(state), new Date().toISOString()],
+    });
+  } catch (err) {
+    console.error('Turso write failed:', err);
+  }
+}
 
 function sanitizeAdminProfile(profile: AdminProfile): AdminProfile {
   return {
@@ -343,11 +406,11 @@ export function createApiApp(): Express {
     res.json({ ok: true, uptime: Math.round(process.uptime()) });
   });
 
-  app.get('/api/store', (_req, res) => {
-    res.json(getPublicStorePayload(readStore()));
+  app.get('/api/store', async (_req, res) => {
+    res.json(getPublicStorePayload(await readStorePersistent()));
   });
 
-  app.get('/api/orders/track/:ticket', (req, res) => {
+  app.get('/api/orders/track/:ticket', async (req, res) => {
     let cleanTicket = '';
     try {
       cleanTicket = decodeURIComponent(String(req.params.ticket || ''))
@@ -360,7 +423,7 @@ export function createApiApp(): Express {
       res.status(400).json({ error: 'Ticket required' });
       return;
     }
-    const store = readStore();
+    const store = await readStorePersistent();
     const found = store.orders.find(
       (o) => o.ticket.toUpperCase() === cleanTicket
     );
@@ -383,8 +446,8 @@ export function createApiApp(): Express {
     });
   });
 
-  app.get('/api/admin/data', (_req, res) => {
-    const store = readStore();
+  app.get('/api/admin/data', async (_req, res) => {
+    const store = await readStorePersistent();
     res.json({
       orders: store.orders,
       healthReadings: store.healthReadings,
@@ -395,7 +458,7 @@ export function createApiApp(): Express {
   app.post(
     '/api/upload-file',
     express.raw({ type: '*/*', limit: '60mb' }),
-    (req, res) => {
+    async (req, res) => {
       try {
         const buffer = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
         const prefix =
@@ -407,6 +470,15 @@ export function createApiApp(): Express {
         );
         const rawFilename = String(req.headers['x-file-name'] || '');
         const ext = resolveUploadExtension(rawMime, rawFilename, false);
+        if (process.env.BLOB_READ_WRITE_TOKEN) {
+          const safeName = `${prefix}-${crypto.randomBytes(8).toString('hex')}.${ext}`;
+          const blob = await putBlob(safeName, buffer, {
+            access: 'public',
+            contentType: rawMime,
+          });
+          res.json({ url: blob.url });
+          return;
+        }
         const url = writeUploadBufferToDisk(buffer, prefix, ext);
         res.json({ url });
       } catch (err) {
@@ -416,13 +488,24 @@ export function createApiApp(): Express {
     }
   );
 
-  app.post('/api/upload', (req, res) => {
+  app.post('/api/upload', async (req, res) => {
     const body = req.body as { dataUrl?: string; prefix?: string };
     if (!body?.dataUrl || typeof body.dataUrl !== 'string') {
       res.status(400).json({ error: 'Invalid upload payload' });
       return;
     }
     try {
+      if (process.env.BLOB_READ_WRITE_TOKEN) {
+        const match = body.dataUrl.match(/^data:([^;,]+)[^,]*,(.+)$/s);
+        if (!match) throw new Error('Invalid data URL');
+        const mime = match[1];
+        const ext = resolveUploadExtension(mime, undefined, false);
+        const buffer = Buffer.from(match[2], 'base64');
+        const safeName = `${body.prefix || 'asset'}-${crypto.randomBytes(8).toString('hex')}.${ext}`;
+        const blob = await putBlob(safeName, buffer, { access: 'public', contentType: mime });
+        res.json({ url: blob.url });
+        return;
+      }
       const url = saveDataUrlToDisk(body.dataUrl, body.prefix || 'asset');
       res.json({ url });
     } catch (err) {
@@ -431,81 +514,81 @@ export function createApiApp(): Express {
     }
   });
 
-  app.put('/api/products', (req, res) => {
+  app.put('/api/products', async (req, res) => {
     const body = req.body as { products?: Product[] };
     if (!Array.isArray(body?.products)) {
       res.status(400).json({ error: 'Products array required' });
       return;
     }
-    const store = readStore();
+    const store = await readStorePersistent();
     const sanitizedProducts = body.products.map((p) => ({
       ...p,
       image: resolveHealthyImageUrl(p.image, p.category, p.id),
     }));
-    writeStore({ ...store, products: sanitizedProducts });
+    await writeStorePersistent({ ...store, products: sanitizedProducts });
     res.json({ products: sanitizedProducts });
   });
 
-  app.put('/api/testimonials', (req, res) => {
+  app.put('/api/testimonials', async (req, res) => {
     const body = req.body as { categoryTestimonials?: CategoryTestimonials };
     if (!body?.categoryTestimonials) {
       res.status(400).json({ error: 'categoryTestimonials required' });
       return;
     }
-    const store = readStore();
-    writeStore({ ...store, categoryTestimonials: body.categoryTestimonials });
+    const store = await readStorePersistent();
+    await writeStorePersistent({ ...store, categoryTestimonials: body.categoryTestimonials });
     res.json({ categoryTestimonials: body.categoryTestimonials });
   });
 
-  app.put('/api/payment', (req, res) => {
+  app.put('/api/payment', async (req, res) => {
     const body = req.body as { paymentConfig?: PaymentConfig };
     if (!body?.paymentConfig) {
       res.status(400).json({ error: 'paymentConfig required' });
       return;
     }
-    const store = readStore();
-    writeStore({ ...store, paymentConfig: body.paymentConfig });
+    const store = await readStorePersistent();
+    await writeStorePersistent({ ...store, paymentConfig: body.paymentConfig });
     res.json({ paymentConfig: body.paymentConfig });
   });
 
-  app.put('/api/admin-profile', (req, res) => {
+  app.put('/api/admin-profile', async (req, res) => {
     const body = req.body as { adminProfile?: AdminProfile };
     if (!body?.adminProfile) {
       res.status(400).json({ error: 'adminProfile required' });
       return;
     }
-    const store = readStore();
+    const store = await readStorePersistent();
     const nextProfile = sanitizeAdminProfile({
       ...store.adminProfile,
       ...body.adminProfile,
     });
-    writeStore({ ...store, adminProfile: nextProfile });
+    await writeStorePersistent({ ...store, adminProfile: nextProfile });
     res.json({ adminProfile: nextProfile });
   });
 
-  app.put('/api/center-content', (req, res) => {
+  app.put('/api/center-content', async (req, res) => {
     const body = req.body as { centerContent?: CenterContent };
     if (!body?.centerContent) {
       res.status(400).json({ error: 'centerContent required' });
       return;
     }
-    const store = readStore();
-    writeStore({ ...store, centerContent: body.centerContent });
+    const store = await readStorePersistent();
+    await writeStorePersistent({ ...store, centerContent: body.centerContent });
     res.json({ centerContent: body.centerContent });
   });
 
-  app.put('/api/health-readings', (req, res) => {
+  app.put('/api/health-readings', async (req, res) => {
     const body = req.body as { healthReadings?: HealthReading[] };
     if (!Array.isArray(body?.healthReadings)) {
       res.status(400).json({ error: 'healthReadings array required' });
       return;
     }
-    const store = readStore();
-    writeStore({ ...store, healthReadings: body.healthReadings });
+    const store = await readStorePersistent();
+    await writeStorePersistent({ ...store, healthReadings: body.healthReadings });
     res.json({ healthReadings: body.healthReadings });
   });
 
-  app.post('/api/orders', (req, res) => {
+  app.post('/api/orders', async (req, res) => {
     const body = req.body as { order?: Order };
     if (
       !body?.order ||
@@ -533,30 +616,42 @@ export function createApiApp(): Express {
     };
     if (body.order.screenshot && body.order.screenshot.startsWith('data:')) {
       try {
-        incoming.screenshot = saveDataUrlToDisk(
-          body.order.screenshot,
-          'receipt',
-          true
-        );
+        if (process.env.BLOB_READ_WRITE_TOKEN) {
+          const match = body.order.screenshot.match(/^data:([^;,]+)[^,]*,(.+)$/s);
+          if (!match) throw new Error('Invalid payment receipt');
+          const buffer = Buffer.from(match[2], 'base64');
+          const ext = resolveUploadExtension(match[1], undefined, true);
+          const blob = await putBlob(`receipt-${crypto.randomBytes(8).toString('hex')}.${ext}`, buffer, {
+            access: 'public',
+            contentType: match[1],
+          });
+          incoming.screenshot = blob.url;
+        } else {
+          incoming.screenshot = saveDataUrlToDisk(
+            body.order.screenshot,
+            'receipt',
+            true
+          );
+        }
       } catch {
         res.status(400).json({ error: 'Invalid payment receipt image' });
         return;
       }
     }
-    const store = readStore();
+    const store = await readStorePersistent();
     const nextOrders = [incoming, ...store.orders];
-    writeStore({ ...store, orders: nextOrders });
+    await writeStorePersistent({ ...store, orders: nextOrders });
     res.status(201).json({ order: incoming });
   });
 
-  app.patch('/api/orders/:ticket/approve', (req, res) => {
+  app.patch('/api/orders/:ticket/approve', async (req, res) => {
     let ticket = '';
     try {
       ticket = decodeURIComponent(req.params.ticket || '').trim();
     } catch {
       ticket = String(req.params.ticket || '').trim();
     }
-    const store = readStore();
+    const store = await readStorePersistent();
     let updated: Order | undefined;
     const nextOrders = store.orders.map((o) => {
       if (o.ticket === ticket) {
@@ -569,7 +664,7 @@ export function createApiApp(): Express {
       res.status(404).json({ error: 'Order not found' });
       return;
     }
-    writeStore({ ...store, orders: nextOrders });
+    await writeStorePersistent({ ...store, orders: nextOrders });
     res.json({ order: updated, orders: nextOrders });
   });
 
