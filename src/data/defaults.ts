@@ -143,7 +143,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   },
   {
     id: 'pressure-3',
-    name: 'Pressure — Bidhaa 7',
+    name: 'Pressure — Bidhaa 6',
     category: 'Pressure',
     duration: 'Siku 60',
     badge: 'Dozi ya Siku 60',
@@ -213,7 +213,7 @@ const DEFAULT_PRODUCT_EN: Record<
       'Supports immune health, healthy circulation, kidney function and toxin filtration, and balanced blood pressure.',
   },
   'pressure-3': {
-    name: 'Blood Pressure — 7 Products',
+    name: 'Blood Pressure — 6 Products',
     duration: '60 Days',
     badge: '60-Day Plan',
     description:
