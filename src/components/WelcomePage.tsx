@@ -121,7 +121,7 @@ export function WelcomePage({
           )}
 
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <PWAInstallButton compact />
+            {!isPublicStoreOnly && <PWAInstallButton compact />}
             <LanguageToggle />
             <motion.button
               type="button"

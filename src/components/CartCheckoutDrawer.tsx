@@ -10,6 +10,7 @@ import {
 import { useStore } from '../context/StoreContext';
 import { Order } from '../types/mtunzaafya';
 import { compressImageFile } from '../utils/compressImage';
+import { analyzePaymentScreenshot } from '../utils/receiptDetector';
 import { SafeImage } from './SafeImage';
 
 interface CartCheckoutDrawerProps {
@@ -45,6 +46,7 @@ export function CartCheckoutDrawer({
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
   const [cartWarning, setCartWarning] = useState('');
+  const [isConfirmedScreenshot, setIsConfirmedScreenshot] = useState(false);
 
   useEffect(() => {
     const districts = TZ_REGIONS_DISTRICTS[region] || ['Mjini'];
@@ -108,18 +110,45 @@ export function CartCheckoutDrawer({
     setCheckoutError('');
     setIsCompressingReceipt(true);
     try {
+      if (!file.type.startsWith('image/')) {
+        throw new Error('Invalid image type');
+      }
+      if (file.size < 35 * 1024) {
+        throw new Error('Ordinary image too small');
+      }
       const dataUrl = await compressImageFile(file, 1280, 0.8);
       if (!dataUrl || !dataUrl.startsWith('data:image/')) {
         throw new Error('Invalid image');
       }
+      const receiptImage = new Image();
+      receiptImage.src = dataUrl;
+      await new Promise<void>((resolve, reject) => {
+        receiptImage.onload = () => resolve();
+        receiptImage.onerror = () => reject(new Error('Invalid image'));
+      });
+      const detector = analyzePaymentScreenshot(
+        receiptImage.naturalWidth,
+        receiptImage.naturalHeight,
+        file.size
+      );
+      if (!detector.ok) {
+        throw new Error(
+          detector.reason === 'too-small'
+            ? 'Ordinary image too small'
+            : detector.reason === 'low-resolution'
+              ? 'Screenshot resolution too low'
+              : 'Screenshot shape invalid'
+        );
+      }
+      setIsConfirmedScreenshot(false);
       setScreenshotDataUrl(dataUrl);
     } catch {
       setScreenshotDataUrl('');
       e.target.value = '';
       setCheckoutError(
         language === 'en'
-          ? 'Could not read that image. Please choose a valid JPG, PNG, or WebP screenshot.'
-          : 'Imeshindwa kusoma picha hiyo. Tafadhali chagua screenshot ya JPG, PNG, au WebP.'
+          ? 'Please upload a clear payment screenshot, not a regular photo.'
+          : 'Tafadhali pakia screenshot wazi ya malipo, siyo picha ya kawaida.'
       );
     } finally {
       setIsCompressingReceipt(false);
@@ -129,6 +158,22 @@ export function CartCheckoutDrawer({
   const handleStep3Submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!draftOrder || isSubmittingOrder || isCompressingReceipt) return;
+    if (!screenshotDataUrl) {
+      setCheckoutError(
+        language === 'en'
+          ? 'Please upload a payment screenshot before submitting.'
+          : 'Tafadhali pakia screenshot ya malipo kabla ya kutuma.'
+      );
+      return;
+    }
+    if (!isConfirmedScreenshot) {
+      setCheckoutError(
+        language === 'en'
+          ? 'Confirm that this is a payment transaction screenshot, not a regular photo.'
+          : 'Thibitisha kuwa hii ni screenshot ya muamala wa malipo, siyo picha ya kawaida.'
+      );
+      return;
+    }
     setCheckoutError('');
     setIsSubmittingOrder(true);
     try {
@@ -136,7 +181,10 @@ export function CartCheckoutDrawer({
         ...draftOrder,
         screenshot: screenshotDataUrl || undefined,
       };
-      await placeOrder(finalOrder);
+      await Promise.all([
+        placeOrder(finalOrder),
+        new Promise((resolve) => window.setTimeout(resolve, 900)),
+      ]);
       setSubmittedOrder(finalOrder);
       setScreenshotDataUrl('');
       setStep(4);
@@ -582,6 +630,22 @@ export function CartCheckoutDrawer({
                 </div>
               )}
 
+              {screenshotDataUrl && (
+                <label className="flex items-start gap-2.5 p-3 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={isConfirmedScreenshot}
+                    onChange={(event) => setIsConfirmedScreenshot(event.target.checked)}
+                    className="mt-0.5 accent-light-primary"
+                  />
+                  <span className="font-label text-label-sm text-light-on-surface">
+                    {language === 'en'
+                      ? 'I confirm this is a payment transaction screenshot, not a regular photo.'
+                      : 'Ninathibitisha hii ni screenshot ya muamala wa malipo, siyo picha ya kawaida.'}
+                  </span>
+                </label>
+              )}
+
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -596,12 +660,16 @@ export function CartCheckoutDrawer({
                 </button>
                 <button
                   type="submit"
-                  disabled={isSubmittingOrder || isCompressingReceipt}
+                  disabled={isSubmittingOrder || isCompressingReceipt || (Boolean(screenshotDataUrl) && !isConfirmedScreenshot)}
                   className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer disabled:opacity-60"
                 >
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                    send
-                  </span>
+                  {isSubmittingOrder ? (
+                    <span className="w-5 h-5 rounded-full border-2 border-light-on-primary/40 border-t-light-on-primary animate-spin" aria-label={language === 'en' ? 'Submitting' : 'Inatuma'} />
+                  ) : (
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      send
+                    </span>
+                  )}
                   <span>
                     {isSubmittingOrder
                       ? language === 'en'
