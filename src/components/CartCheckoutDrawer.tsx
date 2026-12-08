@@ -93,7 +93,17 @@ export function CartCheckoutDrawer({
       country,
       location: locationStr,
       transport,
-      items: cart.map((c) => `${c.qty}x ${c.name}`).join(', '),
+      items: cart
+        .map((c) => {
+          const cleanName =
+            c.id === 'kisukari-1' || c.id === 'kisukari-2' || c.id === 'kisukari-3'
+              ? language === 'en' ? 'Diabetes' : 'Kisukari'
+              : c.id === 'pressure-1' || c.id === 'pressure-2' || c.id === 'pressure-3'
+                ? language === 'en' ? 'Blood Pressure' : 'Pressure'
+                : c.name;
+          return `${c.qty}x ${cleanName}`;
+        })
+        .join(', '),
       total: totalPrice,
       status: 'Inasubiri Uthibitisho',
       createdAt: new Date().toLocaleString(),
@@ -275,12 +285,22 @@ export function CartCheckoutDrawer({
                     >
                       <SafeImage
                         src={item.image}
-                        alt={item.name}
+                          alt={
+                            item.id?.startsWith('kisukari')
+                              ? language === 'en' ? 'Diabetes' : 'Kisukari'
+                              : item.id?.startsWith('pressure')
+                                ? language === 'en' ? 'Blood Pressure' : 'Pressure'
+                                : item.name
+                          }
                         className="w-12 h-12 rounded object-cover shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <p className="font-title text-title-md text-light-on-surface truncate">
-                          {item.name}
+                          {item.id?.startsWith('kisukari')
+                            ? language === 'en' ? 'Diabetes' : 'Kisukari'
+                            : item.id?.startsWith('pressure')
+                              ? language === 'en' ? 'Blood Pressure' : 'Pressure'
+                              : item.name}
                         </p>
                         <p className="font-mono text-label-sm text-light-primary tabular-nums">
                           {formatTZS(item.price)}
@@ -292,8 +312,8 @@ export function CartCheckoutDrawer({
                           onClick={() => updateCartQty(item.id, -1)}
                           aria-label={
                             language === 'en'
-                              ? `Decrease ${item.name}`
-                              : `Punguza ${item.name}`
+                              ? `Decrease ${item.id?.startsWith('kisukari') ? 'Diabetes' : item.id?.startsWith('pressure') ? 'Blood Pressure' : item.name}`
+                              : `Punguza ${item.id?.startsWith('kisukari') ? 'Kisukari' : item.id?.startsWith('pressure') ? 'Pressure' : item.name}`
                           }
                           className="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center font-label text-label-lg cursor-pointer hover:bg-light-surface-variant"
                         >
@@ -307,8 +327,8 @@ export function CartCheckoutDrawer({
                           onClick={() => updateCartQty(item.id, 1)}
                           aria-label={
                             language === 'en'
-                              ? `Increase ${item.name}`
-                              : `Ongeza ${item.name}`
+                              ? `Increase ${item.id?.startsWith('kisukari') ? 'Diabetes' : item.id?.startsWith('pressure') ? 'Blood Pressure' : item.name}`
+                              : `Ongeza ${item.id?.startsWith('kisukari') ? 'Kisukari' : item.id?.startsWith('pressure') ? 'Pressure' : item.name}`
                           }
                           className="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center font-label text-label-lg cursor-pointer hover:bg-light-surface-variant"
                         >

@@ -120,9 +120,19 @@ function sanitizePublicProfile(profile: AdminProfile): AdminProfile {
   };
 }
 
+const CLEAN_PACKAGE_NAMES: Record<string, string> = {
+  'kisukari-1': 'Kisukari',
+  'kisukari-2': 'Kisukari',
+  'kisukari-3': 'Kisukari',
+  'pressure-1': 'Pressure',
+  'pressure-2': 'Pressure',
+  'pressure-3': 'Pressure',
+};
+
 function sanitizeProducts(list: Product[]): Product[] {
   return list.map((p) => ({
     ...p,
+    name: CLEAN_PACKAGE_NAMES[p.id] || p.name,
     image: resolveHealthyImageUrl(p.image, p.category, p.id),
   }));
 }
@@ -130,6 +140,7 @@ function sanitizeProducts(list: Product[]): Product[] {
 function sanitizeCart(list: CartItem[]): CartItem[] {
   return list.map((item) => ({
     ...item,
+    name: CLEAN_PACKAGE_NAMES[item.id] || item.name,
     image: resolveHealthyImageUrl(item.image, item.category, item.id),
   }));
 }
@@ -263,7 +274,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    writeStorage(STORAGE_KEYS.cart, cart);
+    const canonicalCart = sanitizeCart(cart);
+    writeStorage(STORAGE_KEYS.cart, canonicalCart);
   }, [cart]);
 
   const uploadMediaFile = async (
@@ -435,14 +447,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const addToCart = (productId: string) => {
     const product = products.find((p) => p.id === productId);
     if (!product) return;
+    const cleanName = CLEAN_PACKAGE_NAMES[product.id] || product.name;
     setCart((prev) => {
       const existing = prev.find((item) => item.id === productId);
       if (existing) {
         return prev.map((item) =>
-          item.id === productId ? { ...item, qty: item.qty + 1 } : item
+          item.id === productId
+            ? { ...item, name: cleanName, qty: item.qty + 1 }
+            : item
         );
       }
-      return [...prev, { ...product, qty: 1 }];
+      return [...prev, { ...product, name: cleanName, qty: 1 }];
     });
   };
 
