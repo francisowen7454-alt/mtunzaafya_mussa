@@ -2,7 +2,7 @@
   "products": [
     {
       "id": "kisukari-1",
-      "name": "Kisukari — Bidhaa 3",
+      "name": "Kisukari",
       "category": "Kisukari",
       "duration": "Siku 15",
       "badge": "Dozi ya Siku 15",
@@ -13,7 +13,7 @@
     },
     {
       "id": "kisukari-2",
-      "name": "Kisukari — Bidhaa 5",
+      "name": "Kisukari",
       "category": "Kisukari",
       "duration": "Siku 30",
       "badge": "Dozi ya Siku 30",
@@ -24,7 +24,7 @@
     },
     {
       "id": "kisukari-3",
-      "name": "Kisukari — Bidhaa 6",
+      "name": "Kisukari",
       "category": "Kisukari",
       "duration": "Siku 60",
       "badge": "Dozi ya Siku 60",
@@ -35,7 +35,7 @@
     },
     {
       "id": "pressure-1",
-      "name": "Pressure — Bidhaa 3",
+      "name": "Pressure",
       "category": "Pressure",
       "duration": "Siku 15",
       "badge": "Dozi ya Siku 15",
@@ -46,7 +46,7 @@
     },
     {
       "id": "pressure-2",
-      "name": "Pressure — Bidhaa 5",
+      "name": "Pressure",
       "category": "Pressure",
       "duration": "Siku 30",
       "badge": "Dozi ya Siku 30",
@@ -57,7 +57,7 @@
     },
     {
       "id": "pressure-3",
-      "name": "Pressure — Bidhaa 6",
+      "name": "Pressure"
       "category": "Pressure",
       "duration": "Siku 60",
       "badge": "Dozi ya Siku 60",

@@ -83,7 +83,7 @@ export const DEFAULT_CATEGORY_TESTIMONIALS: CategoryTestimonials = {
 export const DEFAULT_PRODUCTS: Product[] = [
   {
     id: 'kisukari-1',
-    name: 'Kisukari — Bidhaa 3',
+    name: 'Kisukari',
     category: 'Kisukari',
     duration: 'Siku 15',
     badge: 'Dozi ya Siku 15',
@@ -95,7 +95,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   },
   {
     id: 'kisukari-2',
-    name: 'Kisukari — Bidhaa 5',
+    name: 'Kisukari',
     category: 'Kisukari',
     duration: 'Siku 30',
     badge: 'Dozi ya Siku 30',
@@ -107,7 +107,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   },
   {
     id: 'kisukari-3',
-    name: 'Kisukari — Bidhaa 6',
+    name: 'Kisukari',
     category: 'Kisukari',
     duration: 'Siku 60',
     badge: 'Dozi ya Siku 60',
@@ -119,7 +119,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   },
   {
     id: 'pressure-1',
-    name: 'Pressure — Bidhaa 3',
+    name: 'Pressure',
     category: 'Pressure',
     duration: 'Siku 15',
     badge: 'Dozi ya Siku 15',
@@ -131,7 +131,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   },
   {
     id: 'pressure-2',
-    name: 'Pressure — Bidhaa 5',
+    name: 'Pressure',
     category: 'Pressure',
     duration: 'Siku 30',
     badge: 'Dozi ya Siku 30',
@@ -143,7 +143,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   },
   {
     id: 'pressure-3',
-    name: 'Pressure — Bidhaa 6',
+    name: 'Pressure',
     category: 'Pressure',
     duration: 'Siku 60',
     badge: 'Dozi ya Siku 60',
@@ -178,42 +178,42 @@ const DEFAULT_PRODUCT_EN: Record<
   { name: string; duration: string; badge?: string; description: string }
 > = {
   'kisukari-1': {
-    name: 'Diabetes — 3 Products',
+    name: 'Diabetes',
     duration: '15 Days',
     badge: '15-Day Plan',
     description:
       'Supports immune health, healthy blood circulation, relief from numbness, pancreatic insulin support, and clearing excess sugar from the blood.',
   },
   'kisukari-2': {
-    name: 'Diabetes — 5 Products',
+    name: 'Diabetes',
     duration: '30 Days',
     badge: '30-Day Plan',
     description:
       'Supports immune health, healthy blood circulation, relief from numbness, pancreatic insulin support, and clearing excess sugar from the blood.',
   },
   'kisukari-3': {
-    name: 'Diabetes — 6 Products',
+    name: 'Diabetes',
     duration: '60 Days',
     badge: '60-Day Plan',
     description:
       'Supports immune health, healthy blood circulation, relief from numbness, pancreatic insulin support, and clearing excess sugar from the blood.',
   },
   'pressure-1': {
-    name: 'Blood Pressure — 3 Products',
+    name: 'Blood Pressure',
     duration: '15 Days',
     badge: '15-Day Plan',
     description:
       'Supports immune health, healthy circulation, kidney function and toxin filtration, and balanced blood pressure.',
   },
   'pressure-2': {
-    name: 'Blood Pressure — 5 Products',
+    name: 'Blood Pressure',
     duration: '30 Days',
     badge: '30-Day Plan',
     description:
       'Supports immune health, healthy circulation, kidney function and toxin filtration, and balanced blood pressure.',
   },
   'pressure-3': {
-    name: 'Blood Pressure — 6 Products',
+    name: 'Blood Pressure',
     duration: '60 Days',
     badge: '60-Day Plan',
     description:
