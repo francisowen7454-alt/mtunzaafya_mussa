@@ -44,6 +44,7 @@ export interface Order {
   status: OrderStatus;
   createdAt?: string;
   screenshot?: string;
+  paymentScreenshotConfirmed?: boolean;
 }
 
 export interface PaymentConfig {

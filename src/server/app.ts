@@ -623,6 +623,10 @@ export function createApiApp(): Express {
       res.status(400).json({ error: 'Valid order required' });
       return;
     }
+    if (body.order.screenshot && body.order.paymentScreenshotConfirmed !== true) {
+      res.status(400).json({ error: 'Payment screenshot must be explicitly confirmed' });
+      return;
+    }
     const incoming: Order = {
       ticket: body.order.ticket.trim(),
       name: body.order.name.trim(),
@@ -636,6 +640,7 @@ export function createApiApp(): Express {
         : 0,
       status: 'Inasubiri Uthibitisho',
       createdAt: body.order.createdAt || new Date().toLocaleString(),
+      paymentScreenshotConfirmed: body.order.paymentScreenshotConfirmed,
     };
     if (body.order.screenshot && body.order.screenshot.startsWith('data:')) {
       try {

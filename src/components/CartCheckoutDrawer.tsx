@@ -180,6 +180,7 @@ export function CartCheckoutDrawer({
       const finalOrder: Order = {
         ...draftOrder,
         screenshot: screenshotDataUrl || undefined,
+        paymentScreenshotConfirmed: isConfirmedScreenshot,
       };
       await Promise.all([
         placeOrder(finalOrder),
