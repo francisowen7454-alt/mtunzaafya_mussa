@@ -28,6 +28,28 @@ import type {
   Product,
 } from '../types/mtunzaafya.ts';
 
+function normalizeStoredText<T>(value: T): T {
+  if (typeof value === 'string') {
+    return value
+      .replace(/â€”/g, '-')
+      .replace(/â€“/g, '-')
+      .replace(/â€/g, '')
+      .replace(/Â/g, '')
+      .replace(/�/g, '') as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => normalizeStoredText(item)) as T;
+  }
+  if (value && typeof value === 'object') {
+    const normalized: Record<string, unknown> = {};
+    for (const [key, child] of Object.entries(value)) {
+      normalized[key] = normalizeStoredText(child);
+    }
+    return normalized as T;
+  }
+  return value;
+}
+
 export interface StoreState {
   products: Product[];
   categoryTestimonials: CategoryTestimonials;
@@ -90,8 +112,9 @@ async function readStorePersistent(): Promise<StoreState> {
       });
       if (result.rows.length > 0) {
         const parsed = JSON.parse(String(result.rows[0].value)) as StoreState;
-        cachedStore = parsed;
-        return parsed;
+        const normalized = normalizeStoredText(parsed);
+        cachedStore = normalized;
+        return normalized;
       }
       const seed = readStore();
       await writeStorePersistent(seed);

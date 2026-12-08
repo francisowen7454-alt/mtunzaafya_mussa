@@ -34,7 +34,7 @@ export function Footer() {
             >
               location_on
             </span>
-            <span>{adminProfile.location}</span>
+            <span aria-label={adminProfile.location}>{adminProfile.location}</span>
           </div>
 
           <a
@@ -47,7 +47,7 @@ export function Footer() {
             >
               call
             </span>
-            <span className="font-mono tabular-nums">{adminProfile.phone}</span>
+            <span className="font-mono tabular-nums" aria-label={adminProfile.phone}>{adminProfile.phone}</span>
           </a>
 
           <a
@@ -60,7 +60,7 @@ export function Footer() {
             >
               mail
             </span>
-            <span>{adminProfile.email}</span>
+            <span aria-label={adminProfile.email}>{adminProfile.email}</span>
           </a>
 
           <LanguageToggle />
